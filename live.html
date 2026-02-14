@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats Live — DynamicATR Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/live.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="logo-icon">◈</span>
+            <span>DynamicATR Grid</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Projet</a>
+            <a href="live.html">Live</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="budget.html">Budget</a>
+        </div>
+        <div class="nav-hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Projet</a>
+        <a href="live.html">Live</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="budget.html">Budget</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="live-hero">
+        <div class="grid-lines"></div>
+        <div class="floating-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge reveal" data-delay="0">
+                <span class="live-pulse"></span>
+                En direct
+            </div>
+            <h1 class="hero-title reveal" data-delay="200">
+                Résultats <span class="gradient-text">Live</span>
+            </h1>
+            <p class="hero-subtitle reveal" data-delay="400">
+                Données en temps réel du bot DynamicATR Grid — Connecté via FX Blue au VPS MetaTrader 5
+            </p>
+            <div class="live-meta reveal" data-delay="600">
+                <div class="live-meta-item">
+                    <span class="live-meta-icon">🖥️</span>
+                    <span>VPS 24/7</span>
+                </div>
+                <div class="live-meta-item">
+                    <span class="live-meta-icon">📊</span>
+                    <span>MetaTrader 5</span>
+                </div>
+                <div class="live-meta-item">
+                    <span class="live-meta-icon">🔗</span>
+                    <span>FX Blue</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Charts Section -->
+    <section class="section grain" id="charts">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Performance</span>
+                <h2>Graphiques en direct</h2>
+                <p class="section-desc">Courbes de profit, équité et rendements mis à jour automatiquement.</p>
+            </div>
+
+            <div class="charts-grid">
+                <!-- Main chart — Cumulative Profit -->
+                <div class="glass-card chart-card chart-card--large reveal" data-delay="100">
+                    <div class="chart-card-header">
+                        <h3>Profit Cumulé</h3>
+                        <span class="tag tag-green">Principal</span>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_cumulativeprofit&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Balance -->
+                <div class="glass-card chart-card reveal" data-delay="200">
+                    <div class="chart-card-header">
+                        <h3>Balance</h3>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_balance&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Equity -->
+                <div class="glass-card chart-card reveal" data-delay="300">
+                    <div class="chart-card-header">
+                        <h3>Équité</h3>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_equity&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Monthly Profit -->
+                <div class="glass-card chart-card reveal" data-delay="100">
+                    <div class="chart-card-header">
+                        <h3>Profit Mensuel</h3>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_monthly&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Monthly Return Table -->
+                <div class="glass-card chart-card chart-card--large reveal" data-delay="200">
+                    <div class="chart-card-header">
+                        <h3>Tableau des Rendements Mensuels</h3>
+                        <span class="tag tag-indigo">Vue détaillée</span>
+                    </div>
+                    <div class="chart-iframe-wrap chart-iframe-wrap--tall">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_monthlyreturntable&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analysis Section -->
+    <section class="section section-dark grain" id="analysis">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Analyse</span>
+                <h2>Détail des performances</h2>
+                <p class="section-desc">Risque, répartition par paire, direction et rythme de trading.</p>
+            </div>
+
+            <div class="charts-grid">
+                <!-- Drawdown -->
+                <div class="glass-card chart-card reveal" data-delay="100">
+                    <div class="chart-card-header">
+                        <h3>Drawdown (%)</h3>
+                        <span class="tag tag-red">Risque</span>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_balancedrawdown&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Profit Factor -->
+                <div class="glass-card chart-card reveal" data-delay="200">
+                    <div class="chart-card-header">
+                        <h3>Profit Factor</h3>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_profitfactor&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Trade Win % -->
+                <div class="glass-card chart-card reveal" data-delay="300">
+                    <div class="chart-card-header">
+                        <h3>Taux de Réussite</h3>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_tradewin&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Symbol Analysis -->
+                <div class="glass-card chart-card reveal" data-delay="100">
+                    <div class="chart-card-header">
+                        <h3>Analyse par Paire</h3>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_symbolprofit&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Direction Analysis -->
+                <div class="glass-card chart-card reveal" data-delay="200">
+                    <div class="chart-card-header">
+                        <h3>Analyse par Direction</h3>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_directionprofit&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Day of Week -->
+                <div class="glass-card chart-card reveal" data-delay="300">
+                    <div class="chart-card-header">
+                        <h3>Analyse par Jour</h3>
+                    </div>
+                    <div class="chart-iframe-wrap">
+                        <iframe src="https://www.fxblue.com/fxbluechart.aspx?c=ch_dowprofit&id=IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Statement Section -->
+    <section class="section grain" id="statement">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Complet</span>
+                <h2>Relevé interactif FX Blue</h2>
+                <p class="section-desc">L'intégralité du relevé de compte avec filtres, ordres et statistiques détaillées.</p>
+            </div>
+
+            <div class="glass-card statement-wrapper reveal">
+                <div class="statement-toolbar">
+                    <div class="statement-info">
+                        <span class="live-dot"></span>
+                        <span>Données synchronisées depuis le VPS</span>
+                    </div>
+                    <a href="https://www.fxblue.com/users/IamGOODburger" target="_blank" rel="noopener" class="statement-link">
+                        Ouvrir sur FX Blue
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="statement-iframe-wrap">
+                    <iframe src="https://www.fxblue.com/users/IamGOODburger" frameborder="0" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="disclaimer reveal">
+                <p><strong>Avertissement :</strong> Les résultats passés ne garantissent pas les performances futures.
+                Le trading comporte des risques de perte en capital. Ce projet est à vocation éducative et personnelle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer grain">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">◈</span>
+                    <span>DynamicATR Grid</span>
+                </div>
+                <p class="footer-text">Résultats Live — Bot de trading algorithmique connecté via FX Blue</p>
+                <div class="footer-tech">
+                    <span>MetaTrader 5</span>
+                    <span>•</span>
+                    <span>MQL5</span>
+                    <span>•</span>
+                    <span>FX Blue</span>
+                    <span>•</span>
+                    <span>VPS 24/7</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/global.js"></script>
+</body>
+</html>

@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Projet de Trading Automatisé — DynamicATR Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <!-- Prism.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="logo-icon">◈</span>
+            <span>DynamicATR Grid</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Projet</a>
+            <a href="live.html">Live</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="budget.html">Budget</a>
+        </div>
+        <div class="nav-hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Projet</a>
+        <a href="live.html">Live</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="budget.html">Budget</a>
+    </div>
+
+    <!-- Glossaire Tooltip (hidden, shown on hover) -->
+    <div class="glossary-tooltip" id="glossaryTooltip"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="grid-lines"></div>
+        <div class="floating-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge reveal">Projet Personnel</div>
+            <h1 class="hero-title reveal" data-delay="200">
+                Trading<br>
+                <span class="gradient-text">Automatisé</span>
+            </h1>
+            <p class="hero-subtitle reveal" data-delay="400">
+                Un robot intelligent qui trade le Forex à ma place,<br>
+                avec des règles mathématiques précises et une gestion du risque stricte.
+            </p>
+            <div class="hero-stats reveal" data-delay="400">
+                <div class="stat-pill">
+                    <span class="stat-number" data-count="3">0</span>
+                    <span class="stat-label">Paires Forex</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-number" data-count="3">0</span>
+                    <span class="stat-label">Ans de backtest</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-number" data-count="24">0</span>
+                    <span class="stat-label">Heures / 24 actif</span>
+                </div>
+            </div>
+            <a href="#trading" class="hero-cta reveal" data-delay="400">
+                Découvrir le projet
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: C'est quoi le Trading ? -->
+    <section class="section grain" id="trading">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Les Bases</span>
+                <h2>C'est quoi le Trading ?</h2>
+                <p class="section-desc">Pas de jargon compliqué, juste des explications simples.</p>
+            </div>
+
+            <div class="explanation-grid">
+                <div class="explain-card reveal" data-delay="100">
+                    <div class="explain-icon">💱</div>
+                    <h3>Le Forex, c'est quoi ?</h3>
+                    <p>Le <strong>Forex</strong> (Foreign Exchange) c'est simplement le marché où s'échangent les devises.
+                    Quand vous allez en vacances en Angleterre et échangez des euros contre des livres sterling,
+                    vous faites du Forex !</p>
+                    <div class="explain-example">
+                        <span class="example-label">Exemple concret</span>
+                        <p>Si 1€ = 0,85£ aujourd'hui et demain 1€ = 0,87£, l'euro a pris de la valeur.
+                        Un trader qui avait acheté des euros hier peut les revendre aujourd'hui avec un petit bénéfice.</p>
+                    </div>
+                </div>
+
+                <div class="explain-card reveal" data-delay="200">
+                    <div class="explain-icon">📊</div>
+                    <h3>Comment on gagne ?</h3>
+                    <p>On achète une devise quand elle est <strong>"pas chère"</strong> et on la revend quand elle a pris de la valeur.
+                    Ou inversement : on vend d'abord, puis on rachète moins cher.</p>
+                    <div class="explain-visual">
+                        <div class="price-flow">
+                            <div class="price-step buy">
+                                <span class="step-label">Achat</span>
+                                <span class="step-price">0.8500 £</span>
+                            </div>
+                            <div class="price-arrow">→</div>
+                            <div class="price-step wait">
+                                <span class="step-label">Attente</span>
+                                <span class="step-price">⏳</span>
+                            </div>
+                            <div class="price-arrow">→</div>
+                            <div class="price-step sell">
+                                <span class="step-label">Vente</span>
+                                <span class="step-price">0.8700 £</span>
+                            </div>
+                            <div class="price-arrow">=</div>
+                            <div class="price-step profit">
+                                <span class="step-label">Gain</span>
+                                <span class="step-price">+200 pips</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="explain-card reveal" data-delay="300">
+                    <div class="explain-icon">🤖</div>
+                    <h3>Pourquoi un robot ?</h3>
+                    <p>Un humain est <strong>émotionnel</strong> : il panique, hésite, fait des erreurs.
+                    Un robot suit des <strong>règles mathématiques strictes</strong>, ne dort jamais,
+                    et exécute les ordres en millisecondes.</p>
+                    <div class="compare-table">
+                        <div class="compare-row header">
+                            <span></span>
+                            <span>Humain</span>
+                            <span>Robot</span>
+                        </div>
+                        <div class="compare-row">
+                            <span>Émotions</span>
+                            <span class="bad">Peur, cupidité</span>
+                            <span class="good">Aucune</span>
+                        </div>
+                        <div class="compare-row">
+                            <span>Disponibilité</span>
+                            <span class="bad">~8h/jour</span>
+                            <span class="good">24h/24</span>
+                        </div>
+                        <div class="compare-row">
+                            <span>Vitesse</span>
+                            <span class="bad">Secondes</span>
+                            <span class="good">Millisecondes</span>
+                        </div>
+                        <div class="compare-row">
+                            <span>Discipline</span>
+                            <span class="bad">Variable</span>
+                            <span class="good">100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chiffres clés du marché Forex -->
+            <div class="research-stats reveal">
+                <div class="research-stat">
+                    <span class="rs-number">9 600 Mds $</span>
+                    <span class="rs-label">Volume quotidien du Forex (BRI 2025)</span>
+                </div>
+                <div class="research-stat">
+                    <span class="rs-number">75%</span>
+                    <span class="rs-label">Du volume Spot exécuté par des algorithmes</span>
+                </div>
+                <div class="research-stat">
+                    <span class="rs-number">65%</span>
+                    <span class="rs-label">Des traders retail utilisent l'automatisation</span>
+                </div>
+                <div class="research-stat">
+                    <span class="rs-number">24/7</span>
+                    <span class="rs-label">Marché ouvert 5 jours sur 7, jour et nuit</span>
+                </div>
+            </div>
+            <div class="research-insight reveal">
+                <div class="ri-icon">📊</div>
+                <div class="ri-content">
+                    <span class="ri-source">BRI — Enquête Triennale 2025</span>
+                    <p>Le Forex est le <strong>plus grand marché financier au monde</strong>. Avec un volume quotidien
+                    de <span class="ri-highlight">9 600 milliards $</span>, il dépasse de loin les marchés actions.
+                    Les algorithmes de trading représentent désormais <strong>75% du volume Spot</strong>,
+                    utilisés par les banques, les hedge funds et les traders particuliers.</p>
+                </div>
+            </div>
+
+            <!-- Paires tradées -->
+            <div class="pairs-showcase reveal">
+                <h3 class="pairs-title">Les 3 paires de devises du bot</h3>
+                <p class="pairs-subtitle">Choisies pour leur faible volatilité et leurs mouvements en range (oscillation)</p>
+                <div class="pairs-grid">
+                    <div class="pair-card">
+                        <div class="pair-flags">
+                            <span class="flag">🇪🇺</span>
+                            <span class="flag">🇬🇧</span>
+                        </div>
+                        <h4>EUR/GBP</h4>
+                        <p>Euro / Livre Sterling</p>
+                        <span class="pair-type">Paire européenne stable</span>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-flags">
+                            <span class="flag">🇦🇺</span>
+                            <span class="flag">🇳🇿</span>
+                        </div>
+                        <h4>AUD/NZD</h4>
+                        <p>Dollar Australien / Dollar Néo-Zélandais</p>
+                        <span class="pair-type">Économies corrélées</span>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-flags">
+                            <span class="flag">🇳🇿</span>
+                            <span class="flag">🇨🇦</span>
+                        </div>
+                        <h4>NZD/CAD</h4>
+                        <p>Dollar Néo-Zélandais / Dollar Canadien</p>
+                        <span class="pair-type">Paire commodities</span>
+                    </div>
+                </div>
+                <div class="pairs-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+                    </svg>
+                    <span>Ces paires sont choisies car leurs économies sont liées : elles ont tendance à <strong>osciller dans un range</strong>
+                    plutôt qu'à partir dans une direction. C'est idéal pour une stratégie de grille.</span>
+                </div>
+
+                <!-- Research insights on pair selection -->
+                <div class="research-insight reveal" style="margin-top: 1.5rem;">
+                    <div class="ri-icon">🔬</div>
+                    <div class="ri-content">
+                        <span class="ri-source">Analyse de corrélation — Gemini DeepSearch 2026</span>
+                        <p><strong>EUR/GBP :</strong> Volatilité journalière de seulement ~32 pips. L'intégration commerciale
+                        UE-UK crée un mécanisme d'auto-correction du taux de change.<br>
+                        <strong>AUD/NZD :</strong> L'accord CER (1983) entre Australie et Nouvelle-Zélande harmonise leurs économies.
+                        Demi-vie de réversion à la moyenne : <strong>~53 jours</strong>.<br>
+                        <strong>NZD/CAD :</strong> Ratio énergie (Canada) vs agriculture (NZ). Stable tant que l'économie mondiale
+                        croît de manière synchronisée.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Comment fonctionne le Bot -->
+    <section class="section section-dark grain" id="bot">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Le Cerveau</span>
+                <h2>Comment fonctionne le Bot ?</h2>
+                <p class="section-desc">La stratégie de "Grille Dynamique ATR" <span class="info-tip glossary" data-term="Grid_Tip">💡</span> expliquée simplement.</p>
+            </div>
+
+            <!-- Grid Strategy Visual -->
+            <div class="strategy-explainer reveal">
+                <div class="strategy-visual">
+                    <h3>La Stratégie de Grille — Analogie simple</h3>
+                    <div class="analogy-box">
+                        <div class="analogy-icon">🎣</div>
+                        <p>Imaginez un <strong>filet de pêche</strong> jeté dans l'eau. Le prix monte et descend comme un poisson.
+                        Le filet (la grille) est composé de plusieurs niveaux d'achat placés à des distances régulières.
+                        Quand le prix descend, le filet attrape des positions de plus en plus avantageuses.
+                        Quand le prix remonte, on ferme tout avec un bénéfice global.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Scene: Steps + Grid Diagram side by side -->
+            <div class="sticky-scene">
+                <!-- Left: Steps scroll normally -->
+                <div class="sticky-steps">
+                    <h3 class="reveal">Les étapes du bot, pas à pas</h3>
+                    <div class="sticky-step reveal" data-step="1" data-delay="100">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Analyse RSI</h4>
+                            <p>Le bot regarde le <strong>RSI</strong> (Relative Strength Index), un indicateur qui mesure si une devise
+                            est "trop vendue" (< 30) ou "trop achetée" (> 70). C'est comme un thermomètre du marché.</p>
+                            <div class="step-detail">
+                                <span class="detail-label">Signal d'achat :</span> RSI &lt; 30 → La devise est "en soldes"<br>
+                                <span class="detail-label">Signal de vente :</span> RSI &gt; 70 → La devise est "trop chère"
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sticky-step reveal" data-step="2" data-delay="200">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Vérification des filtres de sécurité</h4>
+                            <p>Avant d'agir, le bot vérifie 3 conditions de sécurité :</p>
+                            <div class="filters-grid">
+                                <div class="filter-item">
+                                    <span class="filter-icon">📰</span>
+                                    <strong>Filtre Actualités</strong>
+                                    <p>Pas de trade 30min avant/après une annonce économique importante</p>
+                                </div>
+                                <div class="filter-item">
+                                    <span class="filter-icon">🌊</span>
+                                    <strong>Filtre Volatilité</strong>
+                                    <p>Si le marché bouge trop fort (> 300% de la normale), on attend</p>
+                                </div>
+                                <div class="filter-item">
+                                    <span class="filter-icon">🛡️</span>
+                                    <strong>Kill Switch</strong>
+                                    <p>Si le compte perd 50%, tout est fermé automatiquement</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sticky-step reveal" data-step="3" data-delay="300">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Ouverture de la grille</h4>
+                            <p>Si tout est au vert, le bot place un premier ordre. Si le prix continue contre nous,
+                            il ajoute des niveaux de grille avec des <strong>lots progressivement plus gros</strong>.</p>
+                            <div class="step-detail">
+                                L'espacement entre chaque niveau est calculé dynamiquement grâce à l'<strong>ATR</strong>
+                                (Average True Range) — un indicateur de volatilité du marché. Plus le marché bouge,
+                                plus les niveaux sont espacés.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sticky-step reveal" data-step="4" data-delay="400">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Prise de profit</h4>
+                            <p>Quand le prix revient dans notre direction et que l'ensemble des positions atteint
+                            l'objectif de gain (calculé via l'ATR), le bot <strong>ferme toutes les positions d'un coup</strong>
+                            et encaisse le bénéfice.</p>
+                            <div class="step-detail">
+                                Le prix moyen pondéré du "panier" est calculé en temps réel.
+                                Dès que le prix dépasse ce prix moyen + la marge de profit, tout est clôturé.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Grid diagram stays sticky -->
+                <div class="sticky-visual reveal">
+                    <h4>Visualisation de la grille</h4>
+                    <div class="grid-visual-container">
+                        <div class="grid-price-axis">
+                            <span>Prix haut</span>
+                            <span>Prix bas</span>
+                        </div>
+                        <div class="grid-canvas" id="gridCanvas">
+                            <div class="grid-level" style="top: 10%">
+                                <span class="level-label">Niveau 1 — 0.01 lot</span>
+                                <div class="level-line"></div>
+                            </div>
+                            <div class="grid-level" style="top: 25%">
+                                <span class="level-label">Niveau 2 — 0.013 lot</span>
+                                <div class="level-line active"></div>
+                            </div>
+                            <div class="grid-level" style="top: 40%">
+                                <span class="level-label">Niveau 3 — 0.017 lot</span>
+                                <div class="level-line active"></div>
+                            </div>
+                            <div class="grid-level" style="top: 55%">
+                                <span class="level-label">Niveau 4 — 0.022 lot</span>
+                                <div class="level-line active"></div>
+                            </div>
+                            <div class="grid-level" style="top: 70%">
+                                <span class="level-label">Niveau 5 — 0.028 lot</span>
+                                <div class="level-line"></div>
+                            </div>
+                            <div class="grid-level" style="top: 85%">
+                                <span class="level-label">Niveau 6 — 0.037 lot</span>
+                                <div class="level-line"></div>
+                            </div>
+                            <svg class="price-line-svg" viewBox="0 0 600 300" preserveAspectRatio="none">
+                                <path class="price-path" d="M0,50 C50,45 80,60 120,100 C160,140 180,180 220,200 C260,220 280,240 320,200 C360,160 380,140 420,120 C460,100 480,80 540,60 C570,50 590,45 600,40"
+                                      fill="none" stroke="url(#priceGradient)" stroke-width="3"/>
+                                <defs>
+                                    <linearGradient id="priceGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#6366f1"/>
+                                        <stop offset="50%" style="stop-color:#f43f5e"/>
+                                        <stop offset="100%" style="stop-color:#10b981"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="tp-zone">
+                                <span>Zone de Take Profit ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #6366f1"></span>
+                            <span>Évolution du prix</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #f59e0b"></span>
+                            <span>Niveaux de la grille (ordres d'achat)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #10b981"></span>
+                            <span>Take Profit (objectif de gain)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATR Explanation -->
+            <div class="atr-section reveal">
+                <h3>Qu'est-ce que l'ATR ?</h3>
+                <div class="atr-content">
+                    <div class="atr-text">
+                        <p>L'<strong>ATR</strong> (Average True Range) mesure combien le prix bouge en moyenne sur une période donnée.
+                        C'est comme mesurer la "respiration" du marché.</p>
+                        <div class="atr-analogy">
+                            <p>🫁 <strong>Analogie :</strong> Si le cœur d'une personne bat normalement à 70 bpm,
+                            et qu'il monte soudainement à 150 bpm, quelque chose d'anormal se passe.
+                            L'ATR fait pareil avec le marché : il mesure le "rythme cardiaque" des prix.</p>
+                        </div>
+                        <p>Le bot utilise une version améliorée appelée <strong>TRV</strong> (Trimmed Range Volatility)
+                        qui élimine les valeurs extrêmes pour une mesure plus fiable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research insight on Grid Trading -->
+            <div class="research-insight reveal">
+                <div class="ri-icon">📐</div>
+                <div class="ri-content">
+                    <span class="ri-source">Stratégies de Grid Trading — Analyse Approfondie</span>
+                    <p>Les études quantitatives utilisent l'<strong>exposant de Hurst</strong> pour mesurer si un marché
+                    est favorable au grid trading. Un exposant <strong>H < 0.5</strong> signifie "retour à la moyenne"
+                    (idéal pour la grille). Les paires croisées comme AUD/NZD et EUR/GBP affichent régulièrement
+                    des exposants inférieurs à 0.5, contrairement aux paires majeures comme EUR/USD.
+                    Le grid trading en environnement range-bound génère un profil de type <strong>"collecteur de Theta"</strong> :
+                    plus le marché oscille sans direction, plus les profits s'accumulent.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Vitrine du Code -->
+    <section class="section grain" id="code">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Le Code Source</span>
+                <h2>~1800 lignes de code</h2>
+                <p class="section-desc">Chaque protection est codée à la main. Voici les extraits les plus importants.</p>
+            </div>
+
+            <div class="code-stats reveal">
+                <div class="code-stat">
+                    <span class="code-stat-number">1 782</span>
+                    <span class="code-stat-label">Lignes de code</span>
+                </div>
+                <div class="code-stat">
+                    <span class="code-stat-number">MQL5</span>
+                    <span class="code-stat-label">Langage (MetaTrader 5)</span>
+                </div>
+                <div class="code-stat">
+                    <span class="code-stat-number">2</span>
+                    <span class="code-stat-label">Classes principales</span>
+                </div>
+                <div class="code-stat">
+                    <span class="code-stat-number">6</span>
+                    <span class="code-stat-label">Systèmes de protection</span>
+                </div>
+            </div>
+
+            <div class="code-showcase">
+                <!-- Code Tab Navigation -->
+                <div class="code-tabs reveal">
+                    <button class="code-tab active" data-tab="killswitch">Kill Switch</button>
+                    <button class="code-tab" data-tab="newsfilter">Filtre Actualités</button>
+                    <button class="code-tab" data-tab="volatility">Filtre Volatilité</button>
+                    <button class="code-tab" data-tab="rsi">Signal RSI</button>
+                    <button class="code-tab" data-tab="liquidation">Liquidation d'urgence</button>
+                </div>
+
+                <!-- Code Panels -->
+                <div class="code-panel active" id="tab-killswitch">
+                    <div class="code-panel-header">
+                        <span class="code-filename">DynamicATRGrid_HighYield_3Pairs.mq5</span>
+                        <span class="code-line-info">Ligne 1467</span>
+                    </div>
+                    <div class="code-explanation">
+                        <span class="code-explain-icon">🛑</span>
+                        <p><strong>Le bouton d'urgence absolu.</strong> Si le compte perd plus de 50%, cette fonction ferme
+                        immédiatement TOUTES les positions. C'est la protection ultime, codée en dur.</p>
+                    </div>
+                    <div class="code-block-wrapper">
+                        <pre class="code-block"><code class="language-cpp">void CheckDrawdownKillSwitch()
+{
+   double equity = AccountInfoDouble(ACCOUNT_EQUITY);
+
+   // Seuil du kill switch (50% du capital initial)
+   double maxDrawdownAmount = InpInitialBalance * (InpMaxDrawdownPct / 100.0);
+   double killSwitchLevel   = InpInitialBalance - maxDrawdownAmount;
+
+   // Calcul du drawdown actuel en pourcentage
+   double currentDrawdownPct = 0.0;
+   if(InpInitialBalance > 0)
+      currentDrawdownPct = ((InpInitialBalance - equity) / InpInitialBalance) * 100.0;
+
+   // DÉCLENCHEMENT si l'équité tombe sous le seuil
+   if(equity <= killSwitchLevel && !g_killSwitchActive)
+   {
+      g_killSwitchActive = true;
+      RecursiveLiquidation(0);  // Fermeture d'urgence !
+   }
+}</code></pre>
+                        <div class="code-annotations">
+                            <div class="code-annotation" style="top: 3.5em;">
+                                <span class="code-annotation-marker">1</span>
+                                <div class="code-annotation-bubble">On lit le solde du compte en temps réel</div>
+                            </div>
+                            <div class="code-annotation" style="top: 6.5em;">
+                                <span class="code-annotation-marker">2</span>
+                                <div class="code-annotation-bubble">On calcule le seuil : capital initial × 50%</div>
+                            </div>
+                            <div class="code-annotation" style="top: 15em;">
+                                <span class="code-annotation-marker">3</span>
+                                <div class="code-annotation-bubble">Si le seuil est franchi → on ferme TOUT instantanément</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-panel" id="tab-newsfilter">
+                    <div class="code-panel-header">
+                        <span class="code-filename">DynamicATRGrid_HighYield_3Pairs.mq5</span>
+                        <span class="code-line-info">Ligne 721</span>
+                    </div>
+                    <div class="code-explanation">
+                        <span class="code-explain-icon">📰</span>
+                        <p><strong>Protection contre les annonces économiques.</strong> Le bot consulte le calendrier économique
+                        et bloque le trading 30 minutes avant et après chaque annonce à fort impact.</p>
+                    </div>
+                    <pre class="code-block"><code class="language-cpp">bool CGridManager::IsNewsLocked()
+{
+   if(!InpUseNewsFilter) return false;
+
+   // Vérification toutes les 60 secondes (optimisation)
+   if(TimeCurrent() - m_lastNewsCheck < 60) return m_newsLocked;
+
+   // Fenêtre temporelle : 30min avant → 30min après
+   datetime timeFrom = TimeCurrent() - (InpNewsMinutesAfter * 60);
+   datetime timeTo   = TimeCurrent() + (InpNewsMinutesBefore * 60);
+
+   // Scan du calendrier pour EUR, GBP, AUD, NZD, CAD
+   string currencies[] = {"EUR", "GBP", "AUD", "NZD", "CAD"};
+
+   for(int c = 0; c < ArraySize(currencies); c++)
+   {
+      // Si un événement HIGH IMPORTANCE est détecté → BLOQUER
+      if(event.importance == CALENDAR_IMPORTANCE_HIGH)
+      {
+         m_newsLocked = true;
+         return true;  // ⛔ Pas de trade !
+      }
+   }
+   return false;
+}</code></pre>
+                </div>
+
+                <div class="code-panel" id="tab-volatility">
+                    <div class="code-panel-header">
+                        <span class="code-filename">DynamicATRGrid_HighYield_3Pairs.mq5</span>
+                        <span class="code-line-info">Ligne 681</span>
+                    </div>
+                    <div class="code-explanation">
+                        <span class="code-explain-icon">🌊</span>
+                        <p><strong>Détection des mouvements anormaux.</strong> Si le marché bouge plus de 3× sa moyenne,
+                        le bot considère que c'est dangereux et refuse de trader jusqu'au retour au calme.</p>
+                    </div>
+                    <pre class="code-block"><code class="language-cpp">bool CGridManager::IsVolatilityLocked()
+{
+   // Mesure de la bougie actuelle (15 minutes)
+   double currentBarRange = high[0] - low[0];
+
+   // Calcul du ratio : bougie actuelle / ATR moyen
+   double volatilityRatio = currentBarRange / m_currentATR;
+
+   // Si la bougie est 3× plus grande que la normale → STOP
+   m_volatilityLocked = (volatilityRatio > InpVolatilityLockRatio);
+
+   if(m_volatilityLocked)
+      Print("[", m_symbol, "] ⚠️ VOLATILITY LOCK - Ratio: ",
+            DoubleToString(volatilityRatio * 100.0, 1), "%");
+
+   return m_volatilityLocked;
+}</code></pre>
+                </div>
+
+                <div class="code-panel" id="tab-rsi">
+                    <div class="code-panel-header">
+                        <span class="code-filename">DynamicATRGrid_HighYield_3Pairs.mq5</span>
+                        <span class="code-line-info">Ligne 824</span>
+                    </div>
+                    <div class="code-explanation">
+                        <span class="code-explain-icon">📊</span>
+                        <p><strong>Le "thermomètre" du marché.</strong> Le RSI indique si une devise est trop vendue (bonne affaire)
+                        ou trop achetée (trop cher). Le bot n'entre que sur des signaux clairs.</p>
+                    </div>
+                    <pre class="code-block"><code class="language-cpp">ENUM_GRID_DIRECTION CGridManager::GetRSISignal()
+{
+   GetRSI();  // Lecture de l'indicateur RSI
+
+   // RSI < 30 → La devise est "en soldes" → ACHETER
+   if(m_currentRSI < InpRSIOversold)
+      return GRID_DIRECTION_BUY;
+
+   // RSI > 70 → La devise est "trop chère" → VENDRE
+   if(m_currentRSI > InpRSIOverbought)
+      return GRID_DIRECTION_SELL;
+
+   // Entre 30 et 70 → Zone neutre → NE RIEN FAIRE
+   return GRID_DIRECTION_NONE;
+}</code></pre>
+                </div>
+
+                <div class="code-panel" id="tab-liquidation">
+                    <div class="code-panel-header">
+                        <span class="code-filename">DynamicATRGrid_HighYield_3Pairs.mq5</span>
+                        <span class="code-line-info">Ligne 1365</span>
+                    </div>
+                    <div class="code-explanation">
+                        <span class="code-explain-icon">🚨</span>
+                        <p><strong>Fermeture récursive d'urgence.</strong> Si une position ne se ferme pas du premier coup,
+                        le bot réessaie automatiquement (jusqu'à 15 fois) avec un slippage élargi pour garantir l'exécution.</p>
+                    </div>
+                    <pre class="code-block"><code class="language-cpp">void RecursiveLiquidation(int recursionDepth = 0)
+{
+   // Sécurité anti-boucle infinie
+   const int MAX_RECURSION = 15;
+   if(recursionDepth > MAX_RECURSION) return;
+
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      if(position.SelectByIndex(i))
+      {
+         // Ordre d'urgence IOC (Immediate-or-Cancel)
+         request.action    = TRADE_ACTION_DEAL;
+         request.volume    = position.Volume();
+         request.deviation = InpEmergencySlippage;  // Slippage élargi (100 pts)
+         request.type_filling = ORDER_FILLING_IOC;
+         request.comment   = "KILL_SWITCH_" + IntegerToString(recursionDepth);
+
+         OrderSendAsync(request, result);  // Exécution asynchrone
+      }
+   }
+
+   // Si des positions restent ouvertes → Réessayer
+   if(positionsRemaining > 0)
+      RecursiveLiquidation(recursionDepth + 1);  // Récursion !
+}</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section: Les Mathématiques -->
+    <section class="section" id="math">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Les Formules</span>
+                <h2>Les Mathématiques du Bot</h2>
+                <p class="section-desc">Chaque décision est basée sur des calculs précis. Voici les formules clés.</p>
+            </div>
+
+            <div class="formulas-grid">
+                <!-- Formula 1: Lot Size -->
+                <div class="formula-card reveal" data-delay="100">
+                    <div class="formula-header">
+                        <span class="formula-number">01</span>
+                        <h3>Taille des lots progressifs</h3>
+                    </div>
+                    <div class="formula-box" id="formula1"></div>
+                    <div class="formula-explanation">
+                        <p><strong>En français :</strong> À chaque niveau de la grille, la taille de la position est multipliée.
+                        Niveau 1 = lot de base, Niveau 2 = base × 1.3, Niveau 3 = base × 1.3², etc.</p>
+                        <div class="formula-example">
+                            <strong>Exemple concret (AUDNZD) :</strong>
+                            <table class="mini-table">
+                                <tr><td>Niveau 1</td><td>0.05 × 1.3⁰</td><td>= <strong>0.05</strong> lot</td></tr>
+                                <tr><td>Niveau 2</td><td>0.05 × 1.3¹</td><td>= <strong>0.065</strong> lot</td></tr>
+                                <tr><td>Niveau 3</td><td>0.05 × 1.3²</td><td>= <strong>0.085</strong> lot</td></tr>
+                                <tr><td>Niveau 4</td><td>0.05 × 1.3³</td><td>= <strong>0.110</strong> lot</td></tr>
+                            </table>
+                            <p class="formula-why">➜ Les derniers niveaux sont plus gros car le prix est plus éloigné du point d'entrée,
+                            donc potentiellement plus intéressant. C'est le principe du <strong>"moyennage à la baisse"</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formula 2: Grid Spacing -->
+                <div class="formula-card reveal" data-delay="200">
+                    <div class="formula-header">
+                        <span class="formula-number">02</span>
+                        <h3>Espacement dynamique de la grille</h3>
+                    </div>
+                    <div class="formula-box" id="formula2"></div>
+                    <div class="formula-explanation">
+                        <p><strong>En français :</strong> L'espacement entre chaque niveau de la grille s'adapte à la volatilité du marché.
+                        Quand le marché bouge beaucoup, les niveaux s'écartent. Quand il est calme, ils se rapprochent.</p>
+                        <div class="formula-example">
+                            <strong>Pourquoi c'est intelligent :</strong>
+                            <p>Un espacement fixe (ex: tous les 20 pips) serait dangereux : en période de forte volatilité,
+                            tous les niveaux seraient déclenchés trop vite. L'ATR adapte automatiquement la grille au "rythme" du marché.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formula 3: Weighted Average Price -->
+                <div class="formula-card reveal" data-delay="300">
+                    <div class="formula-header">
+                        <span class="formula-number">03</span>
+                        <h3>Prix moyen pondéré du panier</h3>
+                    </div>
+                    <div class="formula-box" id="formula3"></div>
+                    <div class="formula-explanation">
+                        <p><strong>En français :</strong> On calcule le "prix d'équilibre" de toutes les positions ouvertes,
+                        en tenant compte du volume de chacune. C'est comme calculer la moyenne pondérée de vos notes à l'école !</p>
+                        <div class="formula-example">
+                            <strong>Exemple :</strong>
+                            <p>Si j'ai acheté 0.05 lot à 1.0800 puis 0.065 lot à 1.0750 :</p>
+                            <p class="formula-calc">P<sub>avg</sub> = (0.05 × 1.0800 + 0.065 × 1.0750) / (0.05 + 0.065)</p>
+                            <p class="formula-calc">P<sub>avg</sub> = <strong>1.0772</strong></p>
+                            <p class="formula-why">➜ Le prix moyen est plus proche de 1.0750 car j'ai plus de volume à ce prix.
+                            Dès que le prix remonte au-dessus de 1.0772 + marge, le bot ferme tout en profit !</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formula 4: Take Profit -->
+                <div class="formula-card reveal" data-delay="400">
+                    <div class="formula-header">
+                        <span class="formula-number">04</span>
+                        <h3>Objectif de profit (Take Profit)</h3>
+                    </div>
+                    <div class="formula-box" id="formula4"></div>
+                    <div class="formula-explanation">
+                        <p><strong>En français :</strong> L'objectif de gain n'est pas fixe : il s'adapte aussi à la volatilité.
+                        Quand le marché bouge beaucoup, on vise un gain plus grand. Quand il est calme, on prend un gain plus petit mais plus sûr.</p>
+                        <div class="formula-example">
+                            <strong>Pourquoi c'est malin :</strong>
+                            <p>Plutôt que de viser toujours "50 pips de gain", le bot s'adapte.
+                            En marché calme il peut viser 20 pips, en marché agité 80 pips.
+                            C'est proportionnel aux mouvements réels du marché.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formula 5: TRV -->
+                <div class="formula-card reveal" data-delay="400">
+                    <div class="formula-header">
+                        <span class="formula-number">05</span>
+                        <h3>TRV — Volatilité sans les extrêmes</h3>
+                    </div>
+                    <div class="formula-box" id="formula5"></div>
+                    <div class="formula-explanation">
+                        <p><strong>En français :</strong> Au lieu de prendre la moyenne de TOUTES les variations de prix,
+                        on enlève les 10% les plus extrêmes (en haut et en bas) pour éviter que des événements exceptionnels
+                        ne faussent le calcul.</p>
+                        <div class="formula-example">
+                            <strong>Analogie :</strong>
+                            <p>C'est comme calculer la moyenne d'une classe en enlevant la meilleure et la pire note.
+                            Ça donne une image plus fidèle du niveau réel de la classe.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formula 6: Kill Switch -->
+                <div class="formula-card reveal" data-delay="400">
+                    <div class="formula-header">
+                        <span class="formula-number">06</span>
+                        <h3>Kill Switch — Le bouton d'urgence</h3>
+                    </div>
+                    <div class="formula-box" id="formula6"></div>
+                    <div class="formula-explanation">
+                        <p><strong>En français :</strong> Si le capital du compte (équité) tombe en dessous de 50% du capital initial,
+                        le bot ferme IMMÉDIATEMENT toutes les positions. C'est un filet de sécurité absolu.</p>
+                        <div class="formula-example">
+                            <strong>Exemple concret :</strong>
+                            <p>Capital initial = 1000€. Si l'équité tombe à 500€ → <span class="text-danger">ARRÊT TOTAL</span>.
+                            Toutes les positions sont fermées en urgence. Le bot utilise un mode "IOC" (Immediate Or Cancel)
+                            pour s'assurer que les ordres sont exécutés le plus vite possible.</p>
+                            <p class="formula-why">➜ On ne peut <strong>JAMAIS</strong> perdre plus de 50% du capital.
+                            C'est une protection non-négociable codée en dur dans le bot.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Gestion des Risques -->
+    <section class="section section-dark grain" id="risk">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">La Sécurité</span>
+                <h2>Ce n'est PAS du casino</h2>
+                <p class="section-desc">Voici toutes les protections intégrées au bot.</p>
+            </div>
+
+            <div class="risk-showcase">
+                <div class="risk-center reveal">
+                    <div class="shield-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="url(#shieldGrad)" stroke-width="1.5">
+                            <defs>
+                                <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366f1"/>
+                                    <stop offset="100%" style="stop-color:#10b981"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>6 couches de protection</h3>
+                </div>
+
+                <div class="risk-layers">
+                    <div class="risk-layer reveal" data-delay="100">
+                        <div class="risk-layer-number">1</div>
+                        <div class="risk-layer-content">
+                            <h4>Kill Switch à 50% <span class="info-tip glossary" data-term="KillSwitch_Tip">💡</span></h4>
+                            <p>Perte maximale limitée à 50% du capital. Impossible de tout perdre.</p>
+                            <div class="risk-meter">
+                                <div class="risk-meter-fill safe" style="width: 50%"></div>
+                                <span class="risk-meter-label">50% protégé</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="risk-layer reveal" data-delay="200">
+                        <div class="risk-layer-number">2</div>
+                        <div class="risk-layer-content">
+                            <h4>Filtre d'actualités</h4>
+                            <p>Le bot ne trade pas 30 minutes avant et après les annonces économiques majeures
+                            (décisions de banques centrales, emploi, inflation...).</p>
+                        </div>
+                    </div>
+                    <div class="risk-layer reveal" data-delay="300">
+                        <div class="risk-layer-number">3</div>
+                        <div class="risk-layer-content">
+                            <h4>Filtre de volatilité extrême <span class="info-tip glossary" data-term="ATR_Tip">💡</span></h4>
+                            <p>Si le marché bouge plus de 300% de la normale, le bot s'arrête automatiquement.
+                            Il ne trade que dans des conditions "normales".</p>
+                        </div>
+                    </div>
+                    <div class="risk-layer reveal" data-delay="400">
+                        <div class="risk-layer-number">4</div>
+                        <div class="risk-layer-content">
+                            <h4>RSI — Entrée intelligente <span class="info-tip glossary" data-term="RSI_Tip">💡</span></h4>
+                            <p>Le bot n'ouvre une position que quand le marché montre un signal clair
+                            de "survente" ou "surachat", pas au hasard.</p>
+                        </div>
+                    </div>
+                    <div class="risk-layer reveal" data-delay="400">
+                        <div class="risk-layer-number">5</div>
+                        <div class="risk-layer-content">
+                            <h4>Nombre de niveaux limité</h4>
+                            <p>La grille a un maximum de 6 à 11 niveaux selon la paire.
+                            Le bot ne peut pas ouvrir des positions à l'infini.</p>
+                        </div>
+                    </div>
+                    <div class="risk-layer reveal" data-delay="400">
+                        <div class="risk-layer-number">6</div>
+                        <div class="risk-layer-content">
+                            <h4>Diversification sur 3 paires</h4>
+                            <p>En tradant 3 paires différentes et peu corrélées, le risque est réparti.
+                            Si une paire va mal, les autres compensent.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Research: Algo vs Manual Trading -->
+            <div class="research-compare reveal">
+                <div class="rc-col rc-algo">
+                    <h4>🤖 Trading Algorithmique</h4>
+                    <div class="rc-metric">
+                        <span>Taux de rentabilité</span>
+                        <span style="color: #10b981">~60%</span>
+                    </div>
+                    <div class="rc-metric">
+                        <span>Ratio de Sharpe</span>
+                        <span style="color: #10b981">1.57</span>
+                    </div>
+                    <div class="rc-metric">
+                        <span>Drawdown max</span>
+                        <span style="color: #10b981">~10.4%</span>
+                    </div>
+                    <div class="rc-metric">
+                        <span>Discipline</span>
+                        <span style="color: #10b981">100%</span>
+                    </div>
+                </div>
+                <div class="rc-col rc-manual">
+                    <h4>👤 Trading Manuel</h4>
+                    <div class="rc-metric">
+                        <span>Taux de rentabilité</span>
+                        <span style="color: #ef4444">5-10%</span>
+                    </div>
+                    <div class="rc-metric">
+                        <span>Ratio de Sharpe</span>
+                        <span style="color: #ef4444">1.08</span>
+                    </div>
+                    <div class="rc-metric">
+                        <span>Drawdown max</span>
+                        <span style="color: #ef4444">~19.7%</span>
+                    </div>
+                    <div class="rc-metric">
+                        <span>Discipline</span>
+                        <span style="color: #ef4444">Variable</span>
+                    </div>
+                </div>
+            </div>
+            <div class="research-insight reveal" style="margin-bottom: 2rem;">
+                <div class="ri-icon">🧠</div>
+                <div class="ri-content">
+                    <span class="ri-source">Trading Algorithmique — Statistiques et Études 2026</span>
+                    <p>Selon les études, <span class="ri-highlight">60%</span> des traders algorithmiques
+                    sont rentables, contre seulement <strong>5-10% des traders manuels</strong>.
+                    L'avantage principal ? L'absence d'émotions. La <strong>Théorie des Perspectives</strong>
+                    (Nobel Kahneman & Tversky) montre que les humains ressentent la douleur d'une perte
+                    <strong>2,5 fois plus intensément</strong> qu'un gain équivalent, ce qui pousse à des décisions irrationnelles.
+                    Un algorithme ne ressent rien : il exécute.</p>
+                </div>
+            </div>
+
+            <!-- Casino vs Trading Bot comparison -->
+            <div class="casino-comparison reveal">
+                <h3>Casino vs Trading algorithmique</h3>
+                <div class="casino-grid">
+                    <div class="casino-col bad-col">
+                        <h4>🎰 Casino / Gambling</h4>
+                        <ul>
+                            <li>Basé sur le hasard pur</li>
+                            <li>La "maison" gagne toujours sur le long terme</li>
+                            <li>Aucun contrôle sur le résultat</li>
+                            <li>Plus on joue, plus on perd (statistiquement)</li>
+                            <li>Aucune stratégie ne fonctionne</li>
+                        </ul>
+                    </div>
+                    <div class="casino-vs">VS</div>
+                    <div class="casino-col good-col">
+                        <h4>🤖 Trading Algorithmique</h4>
+                        <ul>
+                            <li>Basé sur des modèles mathématiques</li>
+                            <li>Un "edge" (avantage) statistique mesurable</li>
+                            <li>Contrôle total du risque</li>
+                            <li>Plus on trade, plus l'avantage se manifeste</li>
+                            <li>Testable sur des données historiques (backtest)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IC Trading Demo -->
+            <div class="demo-section reveal">
+                <h3>Tests en conditions réelles : Compte Démo IC Trading</h3>
+                <div class="demo-content">
+                    <div class="demo-text">
+                        <p>Avant de risquer le moindre euro, le bot est testé sur un <strong>compte démo</strong>
+                        chez <strong>IC Trading</strong>, un broker australien réputé et régulé.</p>
+                        <div class="demo-features">
+                            <div class="demo-feature">
+                                <span class="check">✓</span>
+                                <span><strong>Argent fictif</strong> — Aucun risque financier réel</span>
+                            </div>
+                            <div class="demo-feature">
+                                <span class="check">✓</span>
+                                <span><strong>Conditions réelles</strong> — Mêmes prix et spreads que les vrais comptes</span>
+                            </div>
+                            <div class="demo-feature">
+                                <span class="check">✓</span>
+                                <span><strong>Broker régulé</strong> — IC Trading est supervisé par l'ASIC (Australie)</span>
+                            </div>
+                            <div class="demo-feature">
+                                <span class="check">✓</span>
+                                <span><strong>Validation progressive</strong> — On passe en réel seulement si les résultats démo sont bons</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-steps">
+                        <div class="demo-step">
+                            <div class="demo-step-num">Phase 1</div>
+                            <h4>Backtest</h4>
+                            <p>Test sur 3 ans de données historiques</p>
+                            <span class="demo-status done">✓ Complété</span>
+                        </div>
+                        <div class="demo-step-arrow">→</div>
+                        <div class="demo-step">
+                            <div class="demo-step-num">Phase 2</div>
+                            <h4>Compte Démo</h4>
+                            <p>Test en temps réel avec argent fictif</p>
+                            <span class="demo-status current">En cours</span>
+                        </div>
+                        <div class="demo-step-arrow">→</div>
+                        <div class="demo-step">
+                            <div class="demo-step-num">Phase 3</div>
+                            <h4>Compte Réel</h4>
+                            <p>Capital réel avec petit montant</p>
+                            <span class="demo-status pending">À venir</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Résultats -->
+    <section class="section" id="results">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Les Preuves</span>
+                <h2>Résultats des Backtests</h2>
+                <p class="section-desc">3 ans de simulation (Jan 2023 → Jan 2026) avec un capital de départ de 1000€.</p>
+            </div>
+
+            <div class="results-disclaimer reveal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <p><strong>Transparence totale :</strong> Un backtest montre ce qui <em>se serait passé</em> dans le passé.
+                Les performances passées ne garantissent pas les performances futures.
+                C'est pourquoi on teste aussi en compte démo avant de passer en réel.</p>
+            </div>
+
+            <!-- Results Cards -->
+            <div class="results-grid">
+                <!-- Global Summary Bento Card -->
+                <div class="result-card result-card--global reveal">
+                    <div class="result-header result-header--global">
+                        <div class="result-flags">🌍</div>
+                        <h3>Performance Globale</h3>
+                        <span class="result-period">Moyenne des 3 paires — 3 ans de backtest</span>
+                    </div>
+                    <div class="result-body result-body--global">
+                        <div class="global-stats-grid">
+                            <div class="global-stat">
+                                <span class="global-stat-value">+624<small>%</small></span>
+                                <span class="global-stat-label">Rendement moyen</span>
+                            </div>
+                            <div class="global-stat">
+                                <span class="global-stat-value">21 724<small>€</small></span>
+                                <span class="global-stat-label">Capital final total (3×1 000€)</span>
+                            </div>
+                            <div class="global-stat">
+                                <span class="global-stat-value">3.93</span>
+                                <span class="global-stat-label">Profit Factor moyen</span>
+                            </div>
+                            <div class="global-stat">
+                                <span class="global-stat-value">80.4<small>%</small></span>
+                                <span class="global-stat-label">Taux de réussite moyen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card reveal" data-delay="100">
+                    <div class="result-header eurgbp">
+                        <div class="result-flags">🇪🇺 🇬🇧</div>
+                        <h3>EUR/GBP</h3>
+                        <span class="result-period">3 ans de backtest</span>
+                    </div>
+                    <div class="result-body">
+                        <div class="result-main-stat">
+                            <span class="result-return" data-count="991">0</span><span class="result-percent">%</span>
+                            <span class="result-label">Rendement total</span>
+                        </div>
+                        <div class="result-details">
+                            <div class="result-detail">
+                                <span class="detail-label">Capital initial</span>
+                                <span class="detail-value">1 000 €</span>
+                            </div>
+                            <div class="result-detail">
+                                <span class="detail-label">Capital final</span>
+                                <span class="detail-value highlight">10 912 €</span>
+                            </div>
+                            <div class="result-detail">
+                                <span class="detail-label">Multiplicateur</span>
+                                <span class="detail-value">× 10.9</span>
+                            </div>
+                        </div>
+                        <div class="result-equity">
+                            <div class="equity-bar">
+                                <div class="equity-fill" data-width="99"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-badge best">Meilleur résultat</div>
+                </div>
+
+                <div class="result-card reveal" data-delay="200">
+                    <div class="result-header nzdcad">
+                        <div class="result-flags">🇳🇿 🇨🇦</div>
+                        <h3>NZD/CAD</h3>
+                        <span class="result-period">3 ans de backtest</span>
+                    </div>
+                    <div class="result-body">
+                        <div class="result-main-stat">
+                            <span class="result-return" data-count="587">0</span><span class="result-percent">%</span>
+                            <span class="result-label">Rendement total</span>
+                        </div>
+                        <div class="result-details">
+                            <div class="result-detail">
+                                <span class="detail-label">Capital initial</span>
+                                <span class="detail-value">1 000 €</span>
+                            </div>
+                            <div class="result-detail">
+                                <span class="detail-label">Capital final</span>
+                                <span class="detail-value highlight">6 874 €</span>
+                            </div>
+                            <div class="result-detail">
+                                <span class="detail-label">Multiplicateur</span>
+                                <span class="detail-value">× 6.9</span>
+                            </div>
+                        </div>
+                        <div class="result-equity">
+                            <div class="equity-bar">
+                                <div class="equity-fill" data-width="59"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card reveal" data-delay="300">
+                    <div class="result-header audnzd">
+                        <div class="result-flags">🇦🇺 🇳🇿</div>
+                        <h3>AUD/NZD</h3>
+                        <span class="result-period">3 ans de backtest</span>
+                    </div>
+                    <div class="result-body">
+                        <div class="result-main-stat">
+                            <span class="result-return" data-count="294">0</span><span class="result-percent">%</span>
+                            <span class="result-label">Rendement total</span>
+                        </div>
+                        <div class="result-details">
+                            <div class="result-detail">
+                                <span class="detail-label">Capital initial</span>
+                                <span class="detail-value">1 000 €</span>
+                            </div>
+                            <div class="result-detail">
+                                <span class="detail-label">Capital final</span>
+                                <span class="detail-value highlight">3 938 €</span>
+                            </div>
+                            <div class="result-detail">
+                                <span class="detail-label">Multiplicateur</span>
+                                <span class="detail-value">× 3.9</span>
+                            </div>
+                        </div>
+                        <div class="result-equity">
+                            <div class="equity-bar">
+                                <div class="equity-fill" data-width="29"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Metrics Table -->
+            <div class="detailed-metrics reveal">
+                <h3>Métriques détaillées des backtests</h3>
+                <p class="metrics-subtitle">Chaque chiffre est extrait directement des rapports MetaTrader 5.</p>
+                <div class="metrics-table-wrapper">
+                    <table class="metrics-table">
+                        <thead>
+                            <tr>
+                                <th>Métrique</th>
+                                <th><span class="th-flag">🇪🇺🇬🇧</span>EUR/GBP</th>
+                                <th><span class="th-flag">🇳🇿🇨🇦</span>NZD/CAD</th>
+                                <th><span class="th-flag">🇦🇺🇳🇿</span>AUD/NZD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="metric-name">Profit Net</span><span class="metric-help glossary" data-term="ProfitNet">?</span></td>
+                                <td class="metric-good">10 017 €</td>
+                                <td class="metric-good">5 697 €</td>
+                                <td class="metric-good">2 660 €</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Profit Factor</span><span class="metric-help glossary" data-term="ProfitFactor">?</span><span class="info-tip glossary" data-term="ProfitFactor_Tip">💡</span></td>
+                                <td class="metric-great">4.83</td>
+                                <td class="metric-great">3.73</td>
+                                <td class="metric-great">3.23</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Taux de réussite</span><span class="metric-help glossary" data-term="WinRate">?</span></td>
+                                <td class="metric-great">81.3 %</td>
+                                <td class="metric-great">80.2 %</td>
+                                <td class="metric-great">79.8 %</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Sharpe Ratio</span><span class="metric-help glossary" data-term="SharpeRatio">?</span></td>
+                                <td class="metric-great">2.24</td>
+                                <td class="metric-great">2.09</td>
+                                <td class="metric-great">2.25</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Drawdown Max</span><span class="metric-help glossary" data-term="Drawdown">?</span><span class="info-tip glossary" data-term="Drawdown_Tip">💡</span></td>
+                                <td class="metric-warn">28.7 %</td>
+                                <td class="metric-warn">26.9 %</td>
+                                <td class="metric-good">15.4 %</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Recovery Factor</span><span class="metric-help glossary" data-term="RecoveryFactor">?</span></td>
+                                <td class="metric-great">4.87</td>
+                                <td class="metric-great">4.71</td>
+                                <td class="metric-great">4.34</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Nombre de trades</span></td>
+                                <td>3 211</td>
+                                <td>3 795</td>
+                                <td>1 151</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Max wins consécutifs</span></td>
+                                <td class="metric-good">49</td>
+                                <td class="metric-good">42</td>
+                                <td class="metric-good">37</td>
+                            </tr>
+                            <tr>
+                                <td><span class="metric-name">Max pertes consécutives</span></td>
+                                <td>10</td>
+                                <td>8</td>
+                                <td>8</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="metrics-legend">
+                    <div class="metrics-legend-item"><span class="ml-dot great"></span><span>Excellent</span></div>
+                    <div class="metrics-legend-item"><span class="ml-dot good"></span><span>Bon</span></div>
+                    <div class="metrics-legend-item"><span class="ml-dot warn"></span><span>À surveiller</span></div>
+                </div>
+            </div>
+
+            <!-- Research insight on metrics interpretation -->
+            <div class="research-insight reveal">
+                <div class="ri-icon">📈</div>
+                <div class="ri-content">
+                    <span class="ri-source">Trading Metrics Explained — Analyse Pédagogique</span>
+                    <p><strong>Profit Factor > 3</strong> : Les études indiquent qu'un PF entre 1.5 et 2.0 est
+                    considéré "robuste" dans l'industrie. Nos backtests affichent un PF <strong>> 3</strong>,
+                    ce qui place la stratégie dans la catégorie "excellence rare".<br>
+                    <strong>Win Rate ~80%</strong> : Attention, un win rate élevé seul ne suffit pas.
+                    Le fonds Medallion de Renaissance Technologies n'a que <strong>50.75% de win rate</strong>
+                    mais génère 66% de rendement brut annuel. Ce qui compte, c'est la combinaison
+                    Win Rate × Ratio Gain/Perte = <strong>l'espérance mathématique positive</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Combined Results -->
+            <div class="combined-results reveal">
+                <h3>Résultat combiné des 3 paires</h3>
+                <div class="combined-grid">
+                    <div class="combined-stat">
+                        <span class="combined-number" data-count="3000">0</span><span class="combined-unit">€</span>
+                        <span class="combined-label">Capital initial total</span>
+                    </div>
+                    <div class="combined-arrow">→</div>
+                    <div class="combined-stat highlight-stat">
+                        <span class="combined-number" data-count="21724">0</span><span class="combined-unit">€</span>
+                        <span class="combined-label">Capital final total</span>
+                    </div>
+                    <div class="combined-arrow">= </div>
+                    <div class="combined-stat">
+                        <span class="combined-number" data-count="624">0</span><span class="combined-unit">%</span>
+                        <span class="combined-label">Rendement moyen</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What about losses? -->
+            <div class="losses-section reveal">
+                <h3>Et les pertes dans tout ça ?</h3>
+                <div class="losses-content">
+                    <p>Oui, il y a des périodes de perte temporaire (appelées <strong>"drawdown"</strong>). C'est normal et prévu.
+                    L'important c'est que :</p>
+                    <div class="losses-points">
+                        <div class="loss-point">
+                            <span class="loss-icon">1</span>
+                            <p>Le <strong>drawdown maximum</strong> est plafonné à 50% par le Kill Switch</p>
+                        </div>
+                        <div class="loss-point">
+                            <span class="loss-icon">2</span>
+                            <p>Sur le long terme (3 ans), la <strong>courbe est toujours montante</strong></p>
+                        </div>
+                        <div class="loss-point">
+                            <span class="loss-icon">3</span>
+                            <p>Les périodes de perte sont <strong>temporaires</strong> car le prix revient toujours osciller dans le range</p>
+                        </div>
+                    </div>
+
+                    <!-- Asymmetry table -->
+                    <div class="research-insight" style="margin-top: 1.5rem;">
+                        <div class="ri-icon">⚠️</div>
+                        <div class="ri-content">
+                            <span class="ri-source">L'asymétrie mathématique des pertes</span>
+                            <p style="margin-bottom: 0.8rem;">Plus on perd, plus c'est <strong>exponentiellement</strong> dur de récupérer.
+                            C'est pourquoi le Kill Switch à 50% est crucial :</p>
+                            <table class="asymmetry-table">
+                                <thead>
+                                    <tr>
+                                        <th>Perte</th>
+                                        <th>Gain nécessaire</th>
+                                        <th>Commentaire</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="dd-value">-10%</td>
+                                        <td class="recovery-value">+11.1%</td>
+                                        <td class="dd-comment">Correction standard</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dd-value">-20%</td>
+                                        <td class="recovery-value">+25%</td>
+                                        <td class="dd-comment">Difficile mais faisable</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dd-value">-50%</td>
+                                        <td class="recovery-value">+100%</td>
+                                        <td class="dd-comment">Kill Switch coupe ici</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dd-value">-75%</td>
+                                        <td class="recovery-value">+300%</td>
+                                        <td class="dd-comment">Quasi impossible</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="dd-value">-90%</td>
+                                        <td class="recovery-value">+900%</td>
+                                        <td class="dd-comment">Ruine mathématique</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compound Interest Calculator -->
+            <div class="calculator-section reveal">
+                <h3>Simulateur : Et si le bot continue comme ça ?</h3>
+                <p class="calc-disclaimer">Simulation théorique basée sur les performances passées. Ce n'est PAS une garantie.</p>
+                <div class="calculator">
+                    <div class="calc-inputs">
+                        <div class="calc-input-group">
+                            <label for="calcCapital">Capital initial (€)</label>
+                            <input type="range" id="calcCapital" min="500" max="10000" step="500" value="3000">
+                            <span class="calc-value" id="calcCapitalValue">3 000 €</span>
+                        </div>
+                        <div class="calc-input-group">
+                            <label for="calcReturn">Rendement annuel estimé (%)</label>
+                            <input type="range" id="calcReturn" min="20" max="200" step="10" value="80">
+                            <span class="calc-value" id="calcReturnValue">80 %</span>
+                        </div>
+                        <div class="calc-input-group">
+                            <label for="calcYears">Durée (années)</label>
+                            <input type="range" id="calcYears" min="1" max="10" step="1" value="3">
+                            <span class="calc-value" id="calcYearsValue">3 ans</span>
+                        </div>
+                    </div>
+                    <div class="calc-result">
+                        <div class="calc-chart" id="calcChart"></div>
+                        <div class="calc-summary">
+                            <div class="calc-summary-item">
+                                <span class="calc-summary-label">Capital initial</span>
+                                <span class="calc-summary-value" id="calcStartDisplay">3 000 €</span>
+                            </div>
+                            <div class="calc-summary-item highlight">
+                                <span class="calc-summary-label">Capital estimé final</span>
+                                <span class="calc-summary-value" id="calcEndDisplay">17 496 €</span>
+                            </div>
+                            <div class="calc-summary-item">
+                                <span class="calc-summary-label">Gain total estimé</span>
+                                <span class="calc-summary-value" id="calcGainDisplay">+14 496 €</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calc-note">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <span>Le rendement réel peut varier. Un backtest sur 3 ans donne ~210% par an en moyenne sur les 3 paires,
+                        mais nous utilisons un scénario <strong>conservateur</strong> par défaut (80%). Les intérêts composés
+                        sont calculés : les gains sont réinvestis chaque année.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section: IC Trading Broker -->
+    <section class="section section-dark" id="broker">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Le Broker</span>
+                <h2>IC Trading — Un courtier sérieux</h2>
+                <p class="section-desc">Le bot tourne sur un broker régulé et reconnu internationalement.</p>
+            </div>
+
+            <div class="broker-grid">
+                <div class="broker-card reveal" data-delay="100">
+                    <div class="broker-icon">🏛️</div>
+                    <h3>Régulé par l'ASIC</h3>
+                    <p>L'<span class="glossary" data-term="ASIC">ASIC</span> (Australian Securities and Investments Commission)
+                    est l'équivalent australien de l'AMF française. C'est l'un des régulateurs financiers les plus stricts au monde.</p>
+                    <div class="broker-badge">Licence AFSL</div>
+                </div>
+                <div class="broker-card reveal" data-delay="200">
+                    <div class="broker-icon">🔒</div>
+                    <h3>Fonds séparés</h3>
+                    <p>L'argent des clients est stocké dans des <strong>comptes bancaires séparés</strong> (chez Westpac,
+                    l'une des plus grandes banques australiennes). Si IC Trading fait faillite, votre argent est protégé.</p>
+                </div>
+                <div class="broker-card reveal" data-delay="300">
+                    <div class="broker-icon">⚡</div>
+                    <h3>Exécution ultra-rapide</h3>
+                    <p>Serveurs à New York et Londres, latence moyenne de <strong>~1ms</strong>.
+                    Les ordres du bot sont exécutés quasi instantanément.</p>
+                </div>
+                <div class="broker-card reveal" data-delay="400">
+                    <div class="broker-icon">💰</div>
+                    <h3>Spreads très bas</h3>
+                    <p>Spreads à partir de <strong>0.0 pips</strong> sur compte Raw Spread.
+                    Moins de frais = plus de profits pour le bot.</p>
+                </div>
+            </div>
+
+            <!-- Research insight on IC Markets regulation -->
+            <div class="research-insight reveal" style="margin-top: 2rem;">
+                <div class="ri-icon">🏛️</div>
+                <div class="ri-content">
+                    <span class="ri-source">Audit IC Markets/Trading — Recherche Approfondie 2026</span>
+                    <p>Le groupe IC Markets/Trading est fondé à <strong>Sydney en 2007</strong> et traite plus de
+                    <span class="ri-highlight">1 000 Mds $</span> par mois de volume. L'entité australienne
+                    opère sous la licence <strong>AFSL 335692</strong> (ACN 123 289 109), délivrée par l'ASIC.
+                    Les fonds clients sont détenus chez <strong>National Australia Bank (NAB)</strong> et
+                    <strong>Westpac</strong>, deux banques notées "AA". IC Trading opère via
+                    Capital Point Trading Ltd (FSC Maurice, licence GB21026834).
+                    La protection contre le solde négatif est <strong>obligatoire</strong> depuis mars 2021.</p>
+                </div>
+            </div>
+
+            <div class="broker-comparison reveal">
+                <h3>Pourquoi pas un broker "douteux" ?</h3>
+                <div class="broker-safe-points">
+                    <div class="safe-point">
+                        <span class="safe-icon">✓</span>
+                        <div>
+                            <strong>IC Trading est un "A-Book" broker</strong>
+                            <p>Il transmet vos ordres directement au marché. Il ne gagne PAS quand vous perdez
+                            (contrairement aux brokers "B-Book" ou Market Makers douteux).</p>
+                        </div>
+                    </div>
+                    <div class="safe-point">
+                        <span class="safe-icon">✓</span>
+                        <div>
+                            <strong>Audité annuellement</strong>
+                            <p>L'ASIC exige des audits financiers réguliers. Impossible de "tricher" avec l'argent des clients.</p>
+                        </div>
+                    </div>
+                    <div class="safe-point">
+                        <span class="safe-icon">✓</span>
+                        <div>
+                            <strong>Compatible MetaTrader 5</strong>
+                            <p>Supporte nativement MT5 et les Expert Advisors (robots de trading). Pas de restrictions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Études & Sources -->
+    <section class="section" id="studies">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">La Recherche</span>
+                <h2>Études & Sources</h2>
+                <p class="section-desc">Chaque affirmation de ce site est soutenue par des recherches approfondies.</p>
+            </div>
+
+            <!-- Key Findings Highlight -->
+            <div class="key-findings reveal">
+                <h3>Chiffres clés issus des études</h3>
+                <div class="findings-grid">
+                    <div class="finding-item">
+                        <span class="finding-number">9 600 Mds $</span>
+                        <span class="finding-label">Volume Forex quotidien (BRI 2025)</span>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-number">75%</span>
+                        <span class="finding-label">Du Spot FX exécuté par des algorithmes</span>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-number">60%</span>
+                        <span class="finding-label">Des algo traders sont rentables (vs 5-10% en manuel)</span>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-number">H < 0.5</span>
+                        <span class="finding-label">Exposant de Hurst des paires croisées (retour à la moyenne)</span>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-number">53 jours</span>
+                        <span class="finding-label">Demi-vie de réversion AUD/NZD</span>
+                    </div>
+                    <div class="finding-item">
+                        <span class="finding-number">AFSL 335692</span>
+                        <span class="finding-label">Licence ASIC d'IC Markets (depuis 2007)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Studies Cards Grid -->
+            <div class="studies-grid">
+                <div class="study-card reveal" data-delay="100">
+                    <div class="study-card-header">
+                        <div class="study-icon correlation">📊</div>
+                        <div>
+                            <h4>Analyse Corrélation Paires Forex Range-Bound</h4>
+                            <span class="study-pages">12 pages — Gemini DeepSearch</span>
+                        </div>
+                    </div>
+                    <p>Étude exhaustive des dynamiques structurelles, de la volatilité ATR M15
+                    et des forces de rappel économiques (CER, Brexit, matières premières) qui maintiennent
+                    EUR/GBP, AUD/NZD et NZD/CAD dans leurs ranges historiques.</p>
+                    <div class="study-tags">
+                        <span class="study-tag">Corrélation</span>
+                        <span class="study-tag">ATR M15</span>
+                        <span class="study-tag">Range-bound</span>
+                        <span class="study-tag">Hurst</span>
+                    </div>
+                </div>
+
+                <div class="study-card reveal" data-delay="200">
+                    <div class="study-card-header">
+                        <div class="study-icon broker">🏛️</div>
+                        <div>
+                            <h4>Audit IC Markets / IC Trading</h4>
+                            <span class="study-pages">11 pages — Gemini DeepSearch</span>
+                        </div>
+                    </div>
+                    <p>Audit stratégique et opérationnel complet : licences ASIC, CySEC, FSA Seychelles et FSC Maurice.
+                    Analyse de la ségrégation des fonds (NAB, Westpac), modèle d'exécution A-Book,
+                    et cartographie réglementaire mondiale.</p>
+                    <div class="study-tags">
+                        <span class="study-tag">ASIC</span>
+                        <span class="study-tag">Régulation</span>
+                        <span class="study-tag">Fonds ségrégués</span>
+                        <span class="study-tag">A-Book</span>
+                    </div>
+                </div>
+
+                <div class="study-card reveal" data-delay="300">
+                    <div class="study-card-header">
+                        <div class="study-icon grid">📐</div>
+                        <div>
+                            <h4>Stratégies de Grid Trading Forex</h4>
+                            <span class="study-pages">13 pages — Gemini DeepSearch</span>
+                        </div>
+                    </div>
+                    <p>Analyse quantitative et fondamentale du Grid Trading. Exposant de Hurst,
+                    théorie semi-martingale, profil Short Vega / Long Theta, demi-vie de réversion,
+                    et étude comparative grille arithmétique vs géométrique.</p>
+                    <div class="study-tags">
+                        <span class="study-tag">Grid Trading</span>
+                        <span class="study-tag">Semi-martingale</span>
+                        <span class="study-tag">Hurst</span>
+                        <span class="study-tag">Backtest</span>
+                    </div>
+                </div>
+
+                <div class="study-card reveal" data-delay="400">
+                    <div class="study-card-header">
+                        <div class="study-icon algo">🤖</div>
+                        <div>
+                            <h4>Trading Algorithmique — Statistiques et Études</h4>
+                            <span class="study-pages">12 pages — Gemini DeepSearch</span>
+                        </div>
+                    </div>
+                    <p>État du trading algorithmique 2024-2026, basé sur l'Enquête Triennale BRI 2025.
+                    Comparatif performance algo vs manuel, analyse des hedge funds quantitatifs
+                    (Citadel, Renaissance, Two Sigma), et adoption institutionnelle.</p>
+                    <div class="study-tags">
+                        <span class="study-tag">BRI 2025</span>
+                        <span class="study-tag">75% algo</span>
+                        <span class="study-tag">Sharpe Ratio</span>
+                        <span class="study-tag">Hedge Funds</span>
+                    </div>
+                </div>
+
+                <div class="study-card reveal" data-delay="400">
+                    <div class="study-card-header">
+                        <div class="study-icon metrics">📉</div>
+                        <div>
+                            <h4>Trading Metrics Explained for Beginners</h4>
+                            <span class="study-pages">16 pages — Gemini DeepSearch</span>
+                        </div>
+                    </div>
+                    <p>Guide pédagogique complet des métriques de performance : Win Rate, Profit Factor,
+                    Sharpe Ratio, Recovery Factor, Maximum Drawdown.
+                    Comparaisons avec S&P 500, Renaissance Technologies et stratégies retail.</p>
+                    <div class="study-tags">
+                        <span class="study-tag">Profit Factor</span>
+                        <span class="study-tag">Drawdown</span>
+                        <span class="study-tag">Win Rate</span>
+                        <span class="study-tag">Pédagogique</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section: FAQ Parents -->
+    <section class="section section-dark" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Vos Questions</span>
+                <h2>Questions fréquentes</h2>
+                <p class="section-desc">Les réponses aux préoccupations les plus courantes.</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item reveal" data-delay="100">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Est-ce que tu peux tout perdre ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Non.</strong> Le Kill Switch coupe automatiquement toutes les positions si le compte perd 50%.
+                        Même dans le pire scénario, la moitié du capital est préservée. De plus, je commence en <strong>compte démo</strong>
+                        (argent fictif) pour valider la stratégie sans aucun risque.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal" data-delay="200">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>C'est pas du gambling / casino ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Absolument pas.</strong> Au casino, c'est le hasard pur. Ici, chaque décision est basée sur des
+                        <strong>formules mathématiques</strong>, des <strong>indicateurs statistiques</strong>, et testée sur
+                        <strong>3 ans de données historiques</strong>. C'est plus proche de l'ingénierie que du pari.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal" data-delay="300">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>C'est légal ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Oui, totalement légal.</strong> Le trading automatisé est pratiqué par les banques, les fonds d'investissement,
+                        et les particuliers du monde entier. Le broker IC Trading est régulé par l'<strong>ASIC</strong> (Australian Securities
+                        and Investments Commission), l'équivalent de l'AMF en Australie.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal" data-delay="400">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Combien d'argent faut-il pour commencer ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Les backtests sont réalisés avec <strong>1 000€ par paire</strong>, soit 3 000€ au total.
+                        C'est un montant raisonnable qui permet au bot de fonctionner correctement avec les tailles de lots prévues.
+                        Mais d'abord, tout est testé en <strong>compte démo gratuit</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal" data-delay="400">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Qui a codé le bot ? Il est fiable ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>C'est moi qui l'ai codé</strong>, ligne par ligne, en MQL5 (le langage de MetaTrader 5).
+                        Le code fait environ 1800 lignes et inclut de nombreuses protections : gestion d'erreurs,
+                        récupération après redémarrage, liquidation d'urgence, etc.
+                        Chaque aspect a été réfléchi et testé.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal" data-delay="400">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Et si ça ne marche pas en réel ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>C'est pour ça qu'il y a une <strong>phase de test en démo</strong> (argent fictif) avant de passer en réel.
+                        Si les résultats en démo ne sont pas satisfaisants, on ne passe PAS en réel.
+                        Et même en réel, le Kill Switch protège toujours le capital. L'approche est <strong>progressive et prudente</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item reveal" data-delay="400">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Les résultats du backtest sont-ils garantis ?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Non, et c'est important de le dire.</strong> Un backtest montre ce qui se serait passé dans le passé.
+                        Le futur peut être différent. C'est pourquoi :</p>
+                        <ul>
+                            <li>On teste d'abord en démo</li>
+                            <li>On commence avec un petit capital en réel</li>
+                            <li>Le Kill Switch limite les pertes maximum</li>
+                            <li>On diversifie sur 3 paires</li>
+                        </ul>
+                        <p>C'est une approche <strong>scientifique et responsable</strong>, pas un pari.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer grain">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">◈</span>
+                    <span>DynamicATR Grid</span>
+                </div>
+                <p class="footer-text">Projet personnel de trading algorithmique — Présenté avec transparence</p>
+                <div class="footer-tech">
+                    <span>MetaTrader 5</span>
+                    <span>•</span>
+                    <span>MQL5</span>
+                    <span>•</span>
+                    <span>IC Trading</span>
+                    <span>•</span>
+                    <span>Forex</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-cpp.min.js"></script>
+    <script src="assets/js/global.js"></script>
+    <script src="assets/js/index.js"></script>
+</body>
+</html>

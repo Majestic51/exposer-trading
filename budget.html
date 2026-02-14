@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Machine — DynamicATR Grid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <style>
+/* ── Fixed backgrounds ── */
+.vignette {
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(5,5,9,0.7) 100%);
+    pointer-events: none; z-index: 3;
+}
+.grid-floor {
+    position: fixed; bottom: -40px; left: -10%; width: 120%; height: 260px;
+    background-image:
+        linear-gradient(rgba(99,102,241,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(600px) rotateX(55deg);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+    pointer-events: none; z-index: 0;
+}
+#particlesCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* ── 3D Canvas ── */
+#tower3d { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+
+/* ── Pedestal glow ── */
+.pedestal {
+    position: fixed; bottom: 12%; left: 50%; transform: translateX(-50%);
+    width: 320px; height: 12px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(99,102,241,0.3) 0%, transparent 70%);
+    box-shadow: 0 0 60px 30px rgba(99,102,241,0.08);
+    z-index: 1; pointer-events: none;
+    opacity: 0; transition: opacity 0.8s ease;
+}
+.pedestal.visible { opacity: 1; }
+
+/* ── Scroll spacer ── */
+.scroll-spacer { position: relative; z-index: -1; pointer-events: none; }
+
+/* ── Fixed text panels ── */
+.panel {
+    position: fixed; top: 0; width: 42%; height: 100vh;
+    display: flex; align-items: flex-start; padding-top: 5rem; z-index: 4; pointer-events: none;
+    opacity: 0; transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.panel > * { pointer-events: auto; }
+.panel.left { left: 0; padding: 3.5rem 2rem 2rem 4%; transform: translateX(-30px); }
+.panel.right { right: 0; padding: 3.5rem 4% 2rem 2rem; transform: translateX(30px); }
+.panel.center { left: 0; right: 0; width: 100%; justify-content: center; text-align: center; padding: 10rem 2rem 2rem; transform: translateY(20px); }
+.panel.active { opacity: 1; transform: translate(0,0); }
+.panel .inner { max-width: 480px; }
+.panel.center .inner { max-width: 700px; }
+#panel-8 { padding-top: 4.5rem; }
+#panel-8 .comp-title { margin-bottom: 0.5rem; font-size: clamp(1.4rem, 3vw, 2rem); }
+#panel-8 .budget-bars { margin: 0.6rem 0; }
+#panel-8 .budget-bar-item { margin-bottom: 0.3rem; }
+#panel-8 .budget-bar-track { height: 18px; }
+#panel-8 .total-card { padding: 1rem; margin-top: 0.8rem; }
+#panel-8 .total-amount { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+#panel-9 { padding-top: 5rem; align-items: center; overflow-y: auto; }
+#panel-9 .comp-title { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 0.5rem; }
+#panel-9 .comp-desc { font-size: 0.82rem; margin-bottom: 0.8rem; }
+#panel-9 .use-case { padding: 0.7rem 1rem; text-align: left; }
+#panel-9 .use-cases { gap: 0.7rem; margin-top: 0.8rem; }
+#panel-9 .use-case-icon { width: 32px; height: 32px; font-size: 0.95rem; }
+#panel-9 .use-case-body h4 { font-size: 0.82rem; }
+#panel-9 .use-case-body p { font-size: 0.72rem; }
+
+@media (max-width: 900px) {
+    .panel { width: 100% !important; left: 0 !important; right: 0 !important; padding: 1.5rem !important; justify-content: center; text-align: center; }
+    .panel .inner { max-width: 90%; }
+}
+
+/* ── Build counter ── */
+.build-counter {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 500;
+    font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+    text-align: center;
+    opacity: 0; transition: opacity 0.5s;
+}
+.build-counter.visible { opacity: 1; }
+.build-counter .count { font-size: 1.4rem; font-weight: 800; color: var(--indigo); }
+
+/* ── Typography & cards (budget-specific) ── */
+.hero-subtitle { font-size: 1.15rem; color: var(--text2); line-height: 1.7; max-width: 500px; }
+.panel.center .hero-subtitle { margin: 0 auto; }
+.scroll-cue {
+    margin-top: 3rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+.comp-tag {
+    display: inline-block; padding: 0.3rem 0.9rem; border-radius: 50px;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem;
+}
+.tag-gray   { background: rgba(136,136,170,0.1); color: #8888aa; border: 1px solid rgba(136,136,170,0.3); }
+.tag-indigo { background: rgba(99,102,241,0.15); color: var(--indigo); border: 1px solid rgba(99,102,241,0.3); }
+.tag-green  { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+.tag-cyan   { background: rgba(6,182,212,0.15); color: var(--cyan); border: 1px solid rgba(6,182,212,0.3); }
+.tag-purple { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+.tag-orange { background: rgba(245,158,11,0.15); color: var(--orange); border: 1px solid rgba(245,158,11,0.3); }
+.tag-red    { background: rgba(244,63,94,0.15); color: var(--red); border: 1px solid rgba(244,63,94,0.3); }
+
+.comp-title { font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.comp-desc { font-size: 0.88rem; color: var(--text2); line-height: 1.5; margin-bottom: 1rem; }
+
+.spec-card {
+    background: rgba(16,16,36,0.92); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    padding: 1rem; margin-bottom: 1rem;
+}
+.spec-row { display: flex; justify-content: space-between; align-items: center; padding: 0.35rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.spec-row:last-child { border-bottom: none; }
+.spec-label { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+.spec-value { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; color: var(--text); }
+.comp-price {
+    font-family: var(--mono); font-size: 2rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* ── Budget bars ── */
+.budget-bars { margin: 2rem 0; }
+.budget-bar-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.8rem; }
+.budget-bar-label { font-size: 0.78rem; color: var(--text2); min-width: 100px; text-align: right; }
+.budget-bar-track { flex: 1; height: 24px; background: rgba(255,255,255,0.04); border-radius: 6px; overflow: hidden; }
+.budget-bar-fill {
+    height: 100%; border-radius: 6px; width: 0%;
+    transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
+    display: flex; align-items: center; padding-left: 0.6rem;
+}
+.budget-bar-fill span { font-family: var(--mono); font-size: 0.7rem; font-weight: 700; color: rgba(255,255,255,0.9); white-space: nowrap; }
+.bar-indigo { background: linear-gradient(90deg, var(--indigo), rgba(99,102,241,0.7)); }
+.bar-green  { background: linear-gradient(90deg, var(--green), rgba(16,185,129,0.7)); }
+.bar-cyan   { background: linear-gradient(90deg, var(--cyan), rgba(6,182,212,0.7)); }
+.bar-purple { background: linear-gradient(90deg, var(--purple), rgba(168,85,247,0.7)); }
+.bar-orange { background: linear-gradient(90deg, var(--orange), rgba(245,158,11,0.7)); }
+.bar-red    { background: linear-gradient(90deg, var(--red), rgba(244,63,94,0.7)); }
+
+.total-card {
+    background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(168,85,247,0.15));
+    border: 1px solid rgba(99,102,241,0.3); border-radius: var(--radius);
+    padding: 2rem; text-align: center; margin-top: 2rem;
+}
+.total-label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+.total-amount {
+    font-family: var(--mono); font-size: clamp(2.5rem,5vw,3.5rem); font-weight: 900;
+    background: linear-gradient(135deg, var(--indigo), var(--purple), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.total-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+
+/* ── Use-case cards (panel "Pourquoi") ── */
+.use-cases { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+.use-case {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: rgba(16,16,36,0.7); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-sm); padding: 1rem 1.2rem;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.use-case-icon {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 700;
+}
+.use-case-icon.uc-indigo { background: rgba(99,102,241,0.15); color: var(--indigo); }
+.use-case-icon.uc-green  { background: rgba(16,185,129,0.15); color: var(--green); }
+.use-case-icon.uc-purple { background: rgba(168,85,247,0.15); color: var(--purple); }
+.use-case-icon.uc-cyan   { background: rgba(6,182,212,0.15); color: var(--cyan); }
+.use-case-body h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--text); }
+.use-case-body p  { font-size: 0.78rem; color: var(--text2); line-height: 1.5; margin: 0; }
+@media (max-width: 900px) { .use-cases { gap: 0.75rem; } .use-case { padding: 0.8rem; } }
+
+/* ── Budget footer override ── */
+.footer { position: relative; z-index: 10; }
+    </style>
+</head>
+<body>
+
+<div class="vignette"></div>
+<div class="grid-floor"></div>
+<canvas id="particlesCanvas"></canvas>
+<canvas id="tower3d"></canvas>
+<div class="pedestal" id="pedestal"></div>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-logo"><span class="logo-icon">◈</span><span>DynamicATR Grid</span></div>
+    <div class="nav-links">
+        <a href="index.html">Projet</a>
+        <a href="live.html">Live</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="budget.html">Budget</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Projet</a><a href="live.html">Live</a>
+    <a href="roadmap.html">Roadmap</a><a href="budget.html">Budget</a>
+</div>
+
+
+<div class="build-counter" id="buildCounter">
+    <span class="count" id="builtCount">0</span>/7 composants<br>installés
+</div>
+
+<!-- Scroll spacer — 10 sections × 100vh -->
+<div class="scroll-spacer" style="height: 1000vh;"></div>
+
+<!-- ========== FIXED PANELS ========== -->
+
+<div class="panel center" id="panel-0">
+    <div class="inner">
+        <div class="hero-badge">Investissement Futur</div>
+        <h1 class="hero-title">La <span class="gradient-text">Machine</span></h1>
+        <p class="hero-subtitle">Une tour monstrueuse, conçue pour l'optimisation MetaTrader 5.<br>64 cœurs. 128 threads. Des milliers de backtests en parallèle.</p>
+        <div class="scroll-cue">
+            <span>Scroll pour construire</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+    </div>
+</div>
+
+<div class="panel left" id="panel-1">
+    <div class="inner">
+        <span class="comp-tag tag-gray">Étape 0 — Le Commencement</span>
+        <h2 class="comp-title">Le <span class="gradient-text">Boîtier</span></h2>
+        <p class="comp-desc">La fondation de tout. Un châssis full-tower en verre trempé, prêt à accueillir la puissance.</p>
+    </div>
+</div>
+
+<div class="panel right" id="panel-2">
+    <div class="inner">
+        <span class="comp-tag tag-green">Étape 1 — La Fondation</span>
+        <h2 class="comp-title">ASUS TRX50<br><span class="gradient-text">SAGE WiFi</span></h2>
+        <p class="comp-desc">Première pièce dans le boîtier. 36 phases d'alimentation, PCIe 5.0, 10GbE, WiFi 7.</p>
+        <div class="spec-card">
+            <div class="spec-row"><span class="spec-label">Socket</span><span class="spec-value">sTR5</span></div>
+            <div class="spec-row"><span class="spec-label">VRM</span><span class="spec-value">36 phases</span></div>
+            <div class="spec-row"><span class="spec-label">RAM max</span><span class="spec-value">1 TB DDR5</span></div>
+            <div class="spec-row"><span class="spec-label">PCIe 5.0</span><span class="spec-value">×3 slots</span></div>
+            <div class="spec-row"><span class="spec-label">Réseau</span><span class="spec-value">10GbE + WiFi 7</span></div>
+        </div>
+        <div class="comp-price">~900 €</div>
+    </div>
+</div>
+
+<div class="panel left" id="panel-3">
+    <div class="inner">
+        <span class="comp-tag tag-indigo">Étape 2 — Le Cerveau</span>
+        <h2 class="comp-title">AMD Threadripper<br><span class="gradient-text">7980X</span></h2>
+        <p class="comp-desc">Se clipse sur le socket. 64 cœurs, 128 threads — chaque cœur lance un backtest indépendant.</p>
+        <div class="spec-card">
+            <div class="spec-row"><span class="spec-label">Cœurs / Threads</span><span class="spec-value">64 / 128</span></div>
+            <div class="spec-row"><span class="spec-label">Fréquence</span><span class="spec-value">3.2 — 5.1 GHz</span></div>
+            <div class="spec-row"><span class="spec-label">Cache L3</span><span class="spec-value">256 MB</span></div>
+            <div class="spec-row"><span class="spec-label">TDP</span><span class="spec-value">350W</span></div>
+            <div class="spec-row"><span class="spec-label">Architecture</span><span class="spec-value">Zen 4 — 5nm</span></div>
+        </div>
+        <div class="comp-price">~4 600 €</div>
+    </div>
+</div>
+
+<div class="panel right" id="panel-4">
+    <div class="inner">
+        <span class="comp-tag tag-cyan">Étape 3 — La Mémoire</span>
+        <h2 class="comp-title">128 GB DDR5<br><span class="gradient-text">Quad-Channel</span></h2>
+        <p class="comp-desc">4 barrettes s'enfichent dans les slots DIMM — des dizaines de backtests simultanés sans swapper.</p>
+        <div class="spec-card">
+            <div class="spec-row"><span class="spec-label">Configuration</span><span class="spec-value">4 × 32 GB</span></div>
+            <div class="spec-row"><span class="spec-label">Vitesse</span><span class="spec-value">DDR5-5600</span></div>
+            <div class="spec-row"><span class="spec-label">Type</span><span class="spec-value">R-DIMM ECC</span></div>
+            <div class="spec-row"><span class="spec-label">Canaux</span><span class="spec-value">Quad-Channel</span></div>
+        </div>
+        <div class="comp-price">~500 €</div>
+    </div>
+</div>
+
+<div class="panel left" id="panel-5">
+    <div class="inner">
+        <span class="comp-tag tag-orange">Étape 4 — Le Stockage</span>
+        <h2 class="comp-title">Samsung 990 Pro<br><span class="gradient-text">2 TB NVMe</span></h2>
+        <p class="comp-desc">Se glisse dans le slot M.2. Les backtests lisent des Go de données — jamais le bottleneck.</p>
+        <div class="spec-card">
+            <div class="spec-row"><span class="spec-label">Capacité</span><span class="spec-value">2 TB</span></div>
+            <div class="spec-row"><span class="spec-label">Lecture</span><span class="spec-value">7 450 MB/s</span></div>
+            <div class="spec-row"><span class="spec-label">Écriture</span><span class="spec-value">6 900 MB/s</span></div>
+            <div class="spec-row"><span class="spec-label">Interface</span><span class="spec-value">NVMe PCIe 4.0</span></div>
+        </div>
+        <div class="comp-price">~180 €</div>
+    </div>
+</div>
+
+<div class="panel right" id="panel-6">
+    <div class="inner">
+        <span class="comp-tag tag-purple">Étape 5 — L'Affichage + ML</span>
+        <h2 class="comp-title">NVIDIA RTX<br><span class="gradient-text">4060</span></h2>
+        <p class="comp-desc">S'insère dans le slot PCIe. Gère l'affichage et ouvre la porte au Machine Learning futur.</p>
+        <div class="spec-card">
+            <div class="spec-row"><span class="spec-label">VRAM</span><span class="spec-value">8 GB GDDR6</span></div>
+            <div class="spec-row"><span class="spec-label">CUDA Cores</span><span class="spec-value">3 072</span></div>
+            <div class="spec-row"><span class="spec-label">TDP</span><span class="spec-value">115W</span></div>
+            <div class="spec-row"><span class="spec-label">Usage</span><span class="spec-value">Affichage + ML futur</span></div>
+        </div>
+        <div class="comp-price">~300 €</div>
+    </div>
+</div>
+
+<div class="panel left" id="panel-7">
+    <div class="inner">
+        <span class="comp-tag tag-cyan">Étape 6 — Le Refroidissement</span>
+        <h2 class="comp-title">AIO 360mm<br><span class="gradient-text">Watercooling</span></h2>
+        <p class="comp-desc">350W de TDP — un watercooling AIO 360mm pour garder le monstre sous contrôle.</p>
+        <div class="spec-card">
+            <div class="spec-row"><span class="spec-label">Radiateur</span><span class="spec-value">360mm</span></div>
+            <div class="spec-row"><span class="spec-label">Ventilateurs</span><span class="spec-value">3 × 120mm</span></div>
+            <div class="spec-row"><span class="spec-label">Bruit</span><span class="spec-value">&lt; 30 dB</span></div>
+            <div class="spec-row"><span class="spec-label">Compatibilité</span><span class="spec-value">sTR5</span></div>
+        </div>
+        <div class="comp-price">~250 €</div>
+    </div>
+</div>
+
+<div class="panel left" id="panel-8">
+    <div class="inner">
+        <span class="comp-tag tag-red">Le Budget</span>
+        <h2 class="comp-title">Investissement <span class="gradient-text">Total</span></h2>
+        <div class="budget-bars" id="budgetBars">
+            <div class="budget-bar-item"><span class="budget-bar-label">CPU</span><div class="budget-bar-track"><div class="budget-bar-fill bar-indigo" data-width="64"><span>4 600 €</span></div></div></div>
+            <div class="budget-bar-item"><span class="budget-bar-label">Carte mère</span><div class="budget-bar-track"><div class="budget-bar-fill bar-green" data-width="12.5"><span>900 €</span></div></div></div>
+            <div class="budget-bar-item"><span class="budget-bar-label">RAM</span><div class="budget-bar-track"><div class="budget-bar-fill bar-cyan" data-width="7"><span>500 €</span></div></div></div>
+            <div class="budget-bar-item"><span class="budget-bar-label">GPU</span><div class="budget-bar-track"><div class="budget-bar-fill bar-purple" data-width="4.2"><span>300 €</span></div></div></div>
+            <div class="budget-bar-item"><span class="budget-bar-label">SSD</span><div class="budget-bar-track"><div class="budget-bar-fill bar-orange" data-width="2.5"><span>180 €</span></div></div></div>
+            <div class="budget-bar-item"><span class="budget-bar-label">Cooling</span><div class="budget-bar-track"><div class="budget-bar-fill bar-cyan" data-width="3.5"><span>250 €</span></div></div></div>
+            <div class="budget-bar-item"><span class="budget-bar-label">PSU + Boîtier</span><div class="budget-bar-track"><div class="budget-bar-fill bar-red" data-width="6.3"><span>450 €</span></div></div></div>
+        </div>
+        <div class="total-card">
+            <div class="total-label">Budget total estimé</div>
+            <div class="total-amount">~7 180 €</div>
+            <div class="total-note">PSU 1000W 80+ Gold + Boîtier full tower inclus</div>
+        </div>
+    </div>
+</div>
+
+<div class="panel center" id="panel-9">
+    <div class="inner">
+        <h2 class="comp-title">Pourquoi cette <span class="gradient-text">Machine</span> ?</h2>
+        <p class="comp-desc" style="margin-bottom: 1.5rem;">Ce n'est pas un PC gaming. Chaque composant a été choisi pour un seul objectif : accélérer massivement le développement du bot.</p>
+        <div class="use-cases">
+            <div class="use-case">
+                <div class="use-case-icon uc-indigo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                </div>
+                <div class="use-case-body">
+                    <h4>64 backtests en parallèle</h4>
+                    <p>Chaque cœur lance un backtest indépendant. Une optimisation qui prend 12h sur un PC normal → 20 minutes ici.</p>
+                </div>
+            </div>
+            <div class="use-case">
+                <div class="use-case-icon uc-green">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div class="use-case-body">
+                    <h4>Walk-Forward + Monte Carlo</h4>
+                    <p>10 000 simulations de robustesse en quelques minutes au lieu de plusieurs heures.</p>
+                </div>
+            </div>
+            <div class="use-case">
+                <div class="use-case-icon uc-purple">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </div>
+                <div class="use-case-body">
+                    <h4>Machine Learning futur</h4>
+                    <p>Le GPU + 128 GB de RAM permettront d'entraîner des modèles de filtrage intelligent sur l'historique des trades.</p>
+                </div>
+            </div>
+            <div class="use-case">
+                <div class="use-case-icon uc-cyan">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div class="use-case-body">
+                    <h4>Multi-paires & multi-stratégies</h4>
+                    <p>Tester des dizaines de combinaisons paire/stratégie simultanément pour diversifier le portefeuille.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer grain">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-icon">◈</span>
+                <span>DynamicATR Grid</span>
+            </div>
+            <p class="footer-text">Budget Machine — Assemblage PC pour trading algorithmique</p>
+            <div class="footer-tech">
+                <span>Three.js</span>
+                <span>•</span>
+                <span>GLB Models</span>
+                <span>•</span>
+                <span>Scroll-driven</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== SCRIPTS ========== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="assets/js/global.js"></script>
+<script>
+(function() {
+'use strict';
+/* ── Particles ── */
+const pCanvas = document.getElementById('particlesCanvas');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+function initParticles() {
+    pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight;
+    particles = [];
+    const colors = ['rgba(99,102,241,','rgba(168,85,247,','rgba(6,182,212,','rgba(16,185,129,'];
+    for (let i = 0; i < 40; i++) {
+        particles.push({
+            x: Math.random()*pCanvas.width, y: Math.random()*pCanvas.height,
+            r: Math.random()*2+0.5, dx: (Math.random()-0.5)*0.3, dy: (Math.random()-0.5)*0.2,
+            color: colors[Math.floor(Math.random()*colors.length)], alpha: Math.random()*0.4+0.1
+        });
+    }
+}
+function drawParticles() {
+    pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+    particles.forEach(p => {
+        p.x += p.dx; p.y += p.dy;
+        if (p.x<0) p.x=pCanvas.width; if (p.x>pCanvas.width) p.x=0;
+        if (p.y<0) p.y=pCanvas.height; if (p.y>pCanvas.height) p.y=0;
+        pCtx.beginPath(); pCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        pCtx.fillStyle = p.color+p.alpha+')'; pCtx.fill();
+    });
+}
+initParticles();
+window.addEventListener('resize', initParticles);
+
+/* ── Mouse tracking (for 3D parallax) ── */
+let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+/* ── Scroll state ── */
+const TOTAL_SECTIONS = 10;
+let scrollY_val = 0, scrollVelocity = 0, prevScrollY = 0;
+function docH() { return document.documentElement.scrollHeight - window.innerHeight; }
+function getProgress() { return Math.max(0, Math.min(1, scrollY_val / Math.max(docH(), 1))); }
+function getActiveSection() { return Math.min(Math.floor(getProgress() * TOTAL_SECTIONS), TOTAL_SECTIONS - 1); }
+window.addEventListener('scroll', () => {
+    prevScrollY = scrollY_val; scrollY_val = window.scrollY;
+    scrollVelocity = scrollY_val - prevScrollY;
+}, {passive:true});
+
+/* ── Panels ── */
+const panels = [];
+for (let i = 0; i < TOTAL_SECTIONS; i++) { const el = document.getElementById('panel-'+i); if (el) panels.push({idx:i, el}); }
+const pedestal = document.getElementById('pedestal');
+const buildCounter = document.getElementById('buildCounter');
+const builtCountEl = document.getElementById('builtCount');
+
+function updatePanels() {
+    const active = getActiveSection();
+    const progress = getProgress();
+    panels.forEach(p => p.el.classList.toggle('active', p.idx === active));
+    pedestal.classList.toggle('visible', active >= 1 && active < 9);
+    buildCounter.classList.toggle('visible', active >= 1 && active < 8);
+
+    // Fade out last panel near bottom so footer appears cleanly
+    const lastPanel = document.getElementById('panel-' + (TOTAL_SECTIONS - 1));
+    if (lastPanel && active === TOTAL_SECTIONS - 1) {
+        const fadeStart = 0.96;
+        if (progress > fadeStart) {
+            lastPanel.style.opacity = Math.max(0, 1 - (progress - fadeStart) / (1 - fadeStart));
+        } else {
+            lastPanel.style.opacity = '';
+        }
+    }
+}
+
+/* ── Budget bars ── */
+let barsAnimated = false;
+function animateBars() {
+    if (barsAnimated) return;
+    if (getActiveSection() >= 8) {
+        barsAnimated = true;
+        document.querySelectorAll('.budget-bar-fill').forEach(bar => bar.style.width = bar.dataset.width+'%');
+    }
+}
+
+/* ── THREE.JS ── */
+const canvas = document.getElementById('tower3d');
+const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.85;
+renderer.outputEncoding = THREE.sRGBEncoding;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth/window.innerHeight, 0.1, 100);
+camera.position.set(0, 0, 12);
+
+window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+});
+
+/* Lighting */
+scene.add(new THREE.AmbientLight(0x334, 0.5));
+const keyLight = new THREE.DirectionalLight(0xc8ccff, 1.0); keyLight.position.set(5,8,10); scene.add(keyLight);
+const fillLight = new THREE.DirectionalLight(0x6366f1, 0.3); fillLight.position.set(-6,0,6); scene.add(fillLight);
+const rim1 = new THREE.PointLight(0xa855f7, 1.0, 30); rim1.position.set(7,4,-6); scene.add(rim1);
+const rim2 = new THREE.PointLight(0x06b6d4, 0.8, 30); rim2.position.set(-7,-3,-5); scene.add(rim2);
+const botLight = new THREE.PointLight(0x10b981, 0.4, 25); botLight.position.set(0,-8,4); scene.add(botLight);
+const frontLight = new THREE.PointLight(0xffffff, 0.25, 30); frontLight.position.set(0,2,14); scene.add(frontLight);
+const intLight1 = new THREE.PointLight(0x6366f1, 0, 6); intLight1.position.set(0,0,0.5); scene.add(intLight1);
+const intLight2 = new THREE.PointLight(0xa855f7, 0, 5); intLight2.position.set(0,0.5,0); scene.add(intLight2);
+
+/* ── Tower group — FIXED CENTER ── */
+const towerGroup = new THREE.Group();
+scene.add(towerGroup);
+towerGroup.position.set(0, -0.3, 0);
+towerGroup.rotation.set(0.15, 0.35, 0);
+towerGroup.visible = false;
+
+/* ── Model helpers ── */
+const loader = new THREE.GLTFLoader();
+function loadModel(path) {
+    return new Promise(resolve => {
+        loader.load(path, gltf => resolve(gltf.scene), undefined, () => { console.warn('Not found:', path); resolve(null); });
+    });
+}
+function prepareModel(model, scale, position, rotation) {
+    if (!model) return null;
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    model.position.sub(center);
+    const wrapper = new THREE.Group(); wrapper.add(model);
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z);
+    if (maxDim > 0) { const s = scale/maxDim; wrapper.scale.set(s,s,s); }
+    wrapper.position.set(position.x, position.y, position.z);
+    if (rotation) wrapper.rotation.set(rotation.x||0, rotation.y||0, rotation.z||0);
+    return wrapper;
+}
+function tintModel(model, color, opts={}) {
+    if (!model) return;
+    const c = new THREE.Color(color);
+    const {colorMix=0.55, emissive=0.12, metalness=0.4, roughness=0.5} = opts;
+    model.traverse(child => {
+        if (child.isMesh && child.material) {
+            (Array.isArray(child.material)?child.material:[child.material]).forEach(m => {
+                if (m.color) m.color.lerp(c, colorMix);
+                if (m.emissive) m.emissive.copy(c).multiplyScalar(emissive);
+                m.emissiveIntensity = 1; m.metalness = metalness; m.roughness = roughness; m.needsUpdate = true;
+            });
+        }
+    });
+}
+function setOpacity(model, opacity) {
+    if (!model) return;
+    model.traverse(child => {
+        if (child.isMesh && child.material) {
+            (Array.isArray(child.material)?child.material:[child.material]).forEach(m => {
+                m.transparent = true; m.opacity = opacity; m.depthWrite = opacity >= 0.99;
+            });
+        }
+    });
+}
+function setEmissive(model, intensity) {
+    if (!model) return;
+    model.traverse(child => {
+        if (child.isMesh && child.material) {
+            (Array.isArray(child.material)?child.material:[child.material]).forEach(m => {
+                if (m.emissive) m.emissiveIntensity = intensity;
+            });
+        }
+    });
+}
+function rawDims(model) {
+    if (!model) return null;
+    const s = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
+    return {x:s.x, y:s.y, z:s.z, max:Math.max(s.x,s.y,s.z)};
+}
+function thinAxis(d) {
+    if (!d) return null;
+    const t = d.max*0.3;
+    if (d.y<t && d.y<=d.x && d.y<=d.z) return 'y';
+    if (d.z<t && d.z<=d.x && d.z<=d.y) return 'z';
+    if (d.x<t) return 'x';
+    return null;
+}
+function lerp(a,b,t) { return a+(b-a)*t; }
+
+/* ── Components ── */
+const components = [];
+
+async function loadAllModels() {
+    const [caseModel, cpuModel, ssdModel, gpuModel, mbModel, ramModel] = await Promise.all([
+        loadModel('assets/models/case.glb'),
+        loadModel('assets/models/cpu.glb'),
+        loadModel('assets/models/ssd.glb'),
+        loadModel('assets/models/gpu.glb'),
+        loadModel('assets/models/motherboard.glb'),
+        loadModel('assets/models/ram.glb'),
+    ]);
+
+    const CASE_H = 4.0;
+
+    // CASE — fades in from below
+    const caseW = prepareModel(caseModel, CASE_H, {x:0, y:0, z:0});
+    if (caseW) {
+        caseW.traverse(child => {
+            if (child.isMesh && child.material) {
+                (Array.isArray(child.material)?child.material:[child.material]).forEach(m => {
+                    m.transparent=true; m.opacity=0; m.depthWrite=false;
+                    if (m.color) m.color.set(0x8888aa);
+                });
+            }
+        });
+        towerGroup.add(caseW);
+        components.push({
+            model: caseW, sectionIdx: 1, built: false, currentOpacity: 0,
+            isCase: true, spawnY: -3, finalY: 0, currentY: -3
+        });
+    }
+
+    let cD = 2;
+    if (caseW) { const cs = new THREE.Box3().setFromObject(caseW).getSize(new THREE.Vector3()); cD = cs.z; }
+    const backZ = -(cD/2) + 0.15;
+
+    // MOTHERBOARD — drops from above
+    const mbD = rawDims(mbModel);
+    const mbRot = (mbD && thinAxis(mbD)==='y') ? {x:Math.PI/2} : null;
+    const mbW = prepareModel(mbModel, CASE_H*0.6, {x:0, y:0.4, z:backZ}, mbRot);
+    if (mbW) {
+        tintModel(mbW, 0x10b981, {colorMix:0.5, emissive:0.1, metalness:0.2, roughness:0.8});
+        setOpacity(mbW, 0);
+        towerGroup.add(mbW);
+        components.push({model:mbW, sectionIdx:2, built:false, currentOpacity:0, spawnY:4, finalY:0.4, currentY:4});
+    }
+
+    // CPU — drops from above
+    const cpuD = rawDims(cpuModel);
+    const cpuRot = (cpuD && thinAxis(cpuD)==='y') ? {x:Math.PI/2} : null;
+    const cpuW = prepareModel(cpuModel, 0.3, {x:-0.2, y:0.9, z:backZ+0.2}, cpuRot);
+    if (cpuW) {
+        tintModel(cpuW, 0x6366f1, {colorMix:0.6, emissive:0.15, metalness:0.8, roughness:0.15});
+        setOpacity(cpuW, 0);
+        towerGroup.add(cpuW);
+        components.push({model:cpuW, sectionIdx:3, built:false, currentOpacity:0, spawnY:3.5, finalY:0.9, currentY:3.5});
+    }
+
+    // RAM — drops from above
+    if (ramModel) {
+        const ramGroup = new THREE.Group();
+        for (let i=0; i<3; i++) {
+            const sw = prepareModel(ramModel.clone(), 0.9, {x:i*0.08, y:0, z:0});
+            if (sw) ramGroup.add(sw);
+        }
+        ramGroup.position.set(0.2, 1.0, backZ+0.15);
+        ramGroup.rotation.x = Math.PI/2;
+        tintModel(ramGroup, 0x06b6d4, {colorMix:0.55, emissive:0.15, metalness:0.5, roughness:0.3});
+        setOpacity(ramGroup, 0);
+        towerGroup.add(ramGroup);
+        components.push({model:ramGroup, sectionIdx:4, built:false, currentOpacity:0, spawnY:4, finalY:1.0, currentY:4});
+    }
+
+    // SSD — drops from above
+    const ssdW = prepareModel(ssdModel, 0.8, {x:-0.3, y:0.35, z:backZ+0.15});
+    if (ssdW) {
+        tintModel(ssdW, 0xf59e0b, {colorMix:0.6, emissive:0.15, metalness:0.1, roughness:0.7});
+        setOpacity(ssdW, 0);
+        towerGroup.add(ssdW);
+        components.push({model:ssdW, sectionIdx:5, built:false, currentOpacity:0, spawnY:3, finalY:0.35, currentY:3});
+    }
+
+    // GPU — rises from below
+    const gpuW = prepareModel(gpuModel, 1.5, {x:-0.35, y:-0.2, z:backZ+0.25}, {x:Math.PI});
+    if (gpuW) {
+        tintModel(gpuW, 0xa855f7, {colorMix:0.55, emissive:0.12, metalness:0.6, roughness:0.2});
+        setOpacity(gpuW, 0);
+        towerGroup.add(gpuW);
+        components.push({model:gpuW, sectionIdx:6, built:false, currentOpacity:0, spawnY:-3.5, finalY:-0.2, currentY:-3.5});
+    }
+
+}
+
+loadAllModels();
+
+/* ── Animation loop ── */
+const clock = new THREE.Clock();
+
+function animate() {
+    requestAnimationFrame(animate);
+    const time = clock.getElapsedTime();
+    const active = getActiveSection();
+
+    updatePanels();
+    animateBars();
+
+    // Show tower from section 1+
+    towerGroup.visible = active >= 1 && active < 9;
+
+    // ── Tower: fixed center + subtle sway ──
+    const progress = getProgress();
+    const sway = Math.sin(progress * Math.PI * 2) * 0.35;
+    const floatY = Math.sin(time * 0.4) * 0.06;
+    const breathX = Math.sin(time * 0.3) * 0.02;
+    const breathY = Math.cos(time * 0.25) * 0.02;
+    const px = ((mouseY / window.innerHeight) - 0.5) * 0.06;
+    const py = ((mouseX / window.innerWidth) - 0.5) * 0.1;
+
+    towerGroup.position.x = sway;
+    towerGroup.position.y = -0.3 + floatY;
+    towerGroup.rotation.x = 0.15 + px + breathX;
+    towerGroup.rotation.y = 0.35 + py + breathY;
+    towerGroup.rotation.z = lerp(towerGroup.rotation.z, scrollVelocity * 0.0008, 0.08);
+
+    // ── Component materialization ──
+    let builtN = 0;
+    components.forEach(comp => {
+        const maxOpacity = comp.isCase ? 0.12 : 1;
+        let targetOpacity = (comp.built || active >= comp.sectionIdx) ? maxOpacity : 0;
+
+        comp.currentOpacity = lerp(comp.currentOpacity, targetOpacity, 0.06);
+        setOpacity(comp.model, comp.currentOpacity);
+
+        // Fly-in
+        if (comp.spawnY !== undefined) {
+            const tY = targetOpacity > 0 ? comp.finalY : comp.spawnY;
+            comp.currentY = lerp(comp.currentY, tY, 0.06);
+            if (Math.abs(comp.currentY - tY) < 0.01) comp.currentY = tY;
+            comp.model.position.y = comp.currentY;
+        }
+
+        // Glow while materializing
+        if (!comp.built && comp.currentOpacity > 0.05 && !comp.isCase) {
+            setEmissive(comp.model, 4*(1-comp.currentOpacity/maxOpacity));
+        } else if (comp.built) {
+            setEmissive(comp.model, 1);
+        }
+
+        if (comp.currentOpacity > maxOpacity * 0.95 && !comp.built) comp.built = true;
+        if (comp.built) builtN++;
+    });
+
+    builtCountEl.textContent = builtN;
+
+    // Interior glow
+    const intI = builtN / Math.max(components.length, 1);
+    intLight1.intensity = lerp(intLight1.intensity, intI*3, 0.03);
+    intLight2.intensity = lerp(intLight2.intensity, intI*2.5, 0.03);
+
+    drawParticles();
+    renderer.render(scene, camera);
+}
+
+animate();
+})();
+</script>
+</body>
+</html>

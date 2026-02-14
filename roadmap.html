@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap — Évolutions futures du Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/roadmap.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="logo-icon">◈</span>
+            <span>DynamicATR Grid</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Projet</a>
+            <a href="live.html">Live</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="budget.html">Budget</a>
+        </div>
+        <div class="nav-hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Projet</a>
+        <a href="live.html">Live</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="budget.html">Budget</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="roadmap-hero">
+        <div class="grid-lines"></div>
+        <div class="floating-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge reveal" data-delay="0">Vision Future</div>
+            <h1 class="hero-title reveal" data-delay="200">
+                La <span class="gradient-text">Roadmap</span>
+            </h1>
+            <p class="hero-subtitle reveal" data-delay="400">
+                Le bot actuel fonctionne, mais ce n'est que le début.<br>
+                Voici les améliorations prévues pour le rendre encore plus performant et robuste.
+            </p>
+            <a href="#current" class="hero-cta reveal" data-delay="600">
+                Voir les évolutions
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Phase Progress Indicator -->
+    <div class="phase-progress reveal">
+        <div class="phase-progress-inner">
+            <a href="#current" class="phase-dot phase-dot--current active">
+                <span class="phase-dot-circle"></span>
+                <span class="phase-dot-label">Aujourd'hui</span>
+            </a>
+            <div class="phase-line phase-line--short"></div>
+            <a href="#short" class="phase-dot phase-dot--short">
+                <span class="phase-dot-circle"></span>
+                <span class="phase-dot-label">1-3 mois</span>
+            </a>
+            <div class="phase-line phase-line--medium"></div>
+            <a href="#medium" class="phase-dot phase-dot--medium">
+                <span class="phase-dot-circle"></span>
+                <span class="phase-dot-label">3-6 mois</span>
+            </a>
+            <div class="phase-line phase-line--long"></div>
+            <a href="#long" class="phase-dot phase-dot--long">
+                <span class="phase-dot-circle"></span>
+                <span class="phase-dot-label">6-12 mois</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Current State -->
+    <section class="section grain" id="current">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Aujourd'hui</span>
+                <h2>Le bot version 1.0</h2>
+                <p class="section-desc">Ce qui fonctionne déjà et les axes d'amélioration identifiés.</p>
+            </div>
+
+            <div class="current-grid">
+                <div class="glass-card current-card strengths reveal" data-delay="100">
+                    <h3>Forces actuelles</h3>
+                    <ul class="check-list">
+                        <li>Grille dynamique ATR sur 3 paires Forex</li>
+                        <li>Kill Switch à 50% du capital</li>
+                        <li>Filtre d'actualités économiques</li>
+                        <li>Filtre de volatilité extrême</li>
+                        <li>Signal RSI pour les entrées</li>
+                        <li>Backtest rentable sur 3 ans (+624% moyen)</li>
+                        <li>Profit Factor > 3 sur chaque paire</li>
+                        <li>Win Rate ~80%</li>
+                    </ul>
+                </div>
+                <div class="glass-card current-card improvements reveal" data-delay="200">
+                    <h3>Axes d'amélioration</h3>
+                    <ul class="arrow-list">
+                        <li>Paramètres statiques (pas d'adaptation en temps réel)</li>
+                        <li>Pas de détection de régime de marché (range vs tendance)</li>
+                        <li>Timeframe unique (M15)</li>
+                        <li>Pas de monitoring à distance</li>
+                        <li>Optimisation manuelle des paramètres</li>
+                        <li>Pas de test de robustesse (Monte Carlo)</li>
+                        <li>Nombre de paires limité à 3</li>
+                        <li>Pas de machine learning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Short Term (1-3 months) -->
+    <section class="section section-dark grain" id="short">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag phase-tag short-tag">Phase 1 — Court terme</span>
+                <h2>1 à 3 mois</h2>
+                <p class="section-desc">Solidifier les fondations et valider la robustesse.</p>
+            </div>
+
+            <div class="roadmap-timeline">
+                <!-- Item 1 -->
+                <div class="roadmap-item reveal" data-delay="100">
+                    <div class="roadmap-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Walk-Forward Optimization</h3>
+                            <span class="impact-badge high">Impact élevé</span>
+                        </div>
+                        <p>Au lieu d'optimiser les paramètres sur toute la période de 3 ans (ce qui risque le
+                        <strong>surapprentissage</strong>), on découpe les données en fenêtres successives :</p>
+                        <div class="technique-box">
+                            <div class="technique-diagram">
+                                <div class="wf-block optimize">
+                                    <span>Optimiser</span>
+                                    <small>Jan-Jun 2023</small>
+                                </div>
+                                <div class="wf-arrow">→</div>
+                                <div class="wf-block test">
+                                    <span>Tester</span>
+                                    <small>Jul-Sep 2023</small>
+                                </div>
+                                <div class="wf-arrow">→</div>
+                                <div class="wf-block optimize">
+                                    <span>Optimiser</span>
+                                    <small>Apr-Sep 2023</small>
+                                </div>
+                                <div class="wf-arrow">→</div>
+                                <div class="wf-block test">
+                                    <span>Tester</span>
+                                    <small>Oct-Dec 2023</small>
+                                </div>
+                                <div class="wf-arrow">→</div>
+                                <div class="wf-block result">
+                                    <span>...</span>
+                                </div>
+                            </div>
+                            <p class="technique-why">Si les résultats sont bons sur les périodes "non vues",
+                            c'est que la stratégie est réellement robuste et pas juste ajustée au passé.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="roadmap-item reveal" data-delay="200">
+                    <div class="roadmap-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20V10"/>
+                            <path d="M18 20V4"/>
+                            <path d="M6 20v-4"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Simulation Monte Carlo</h3>
+                            <span class="impact-badge high">Impact élevé</span>
+                        </div>
+                        <p>On prend les trades du backtest et on les <strong>mélange aléatoirement</strong> des milliers de fois
+                        pour simuler tous les scénarios possibles :</p>
+                        <div class="technique-box">
+                            <div class="monte-carlo-visual">
+                                <div class="mc-line mc-1"></div>
+                                <div class="mc-line mc-2"></div>
+                                <div class="mc-line mc-3"></div>
+                                <div class="mc-line mc-4"></div>
+                                <div class="mc-line mc-5"></div>
+                                <div class="mc-label">10 000 simulations</div>
+                            </div>
+                            <p class="technique-why">Cela répond à la question : "Et si les trades arrivaient dans un ordre différent ?"
+                            Si 95% des simulations restent rentables → la stratégie est statistiquement solide.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 — DONE -->
+                <div class="roadmap-item roadmap-item--done reveal" data-delay="300">
+                    <div class="roadmap-icon icon-done">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>VPS — Serveur dédié 24/7</h3>
+                            <span class="impact-badge done">Terminé</span>
+                        </div>
+                        <p>Le bot est déployé sur un <strong>VPS</strong> (Virtual Private Server) et tourne en continu,
+                        connecté à MetaTrader 5 via FX Blue :</p>
+                        <div class="vps-features">
+                            <div class="vps-feature">
+                                <span>24/7</span>
+                                <p>Ne s'éteint jamais, même si mon PC est off</p>
+                            </div>
+                            <div class="vps-feature">
+                                <span>~1ms</span>
+                                <p>Latence ultra-faible vers le broker</p>
+                            </div>
+                            <div class="vps-feature">
+                                <span>~15€/mois</span>
+                                <p>Coût mensuel d'un VPS Forex</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="roadmap-item reveal" data-delay="400">
+                    <div class="roadmap-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Journalisation avancée (Logging)</h3>
+                            <span class="impact-badge medium">Impact moyen</span>
+                        </div>
+                        <p>Enregistrer chaque décision du bot dans un fichier structuré pour pouvoir analyser a posteriori
+                        pourquoi il a pris (ou évité) chaque trade. Cela permet :</p>
+                        <ul class="feature-list">
+                            <li>Identifier les patterns de trades perdants</li>
+                            <li>Vérifier que les filtres (news, volatilité) fonctionnent correctement</li>
+                            <li>Créer des rapports de performance personnalisés</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medium Term (3-6 months) -->
+    <section class="section grain" id="medium">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag phase-tag medium-tag">Phase 2 — Moyen terme</span>
+                <h2>3 à 6 mois</h2>
+                <p class="section-desc">Rendre le bot plus intelligent et adaptatif.</p>
+            </div>
+
+            <div class="roadmap-timeline">
+                <!-- Item 1 -->
+                <div class="roadmap-item reveal" data-delay="100">
+                    <div class="roadmap-icon icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Détection de régime de marché</h3>
+                            <span class="impact-badge high">Impact élevé</span>
+                        </div>
+                        <p>Le bot ne sait pas encore faire la différence entre un marché en <strong>range</strong>
+                        (oscillation, idéal pour le grid) et un marché en <strong>tendance</strong> (dangereux pour le grid).</p>
+                        <div class="regime-visual">
+                            <div class="regime-box range">
+                                <h4>Range (oscillation)</h4>
+                                <div class="regime-wave range-wave"></div>
+                                <span class="regime-action good">Le bot trade</span>
+                            </div>
+                            <div class="regime-box trend">
+                                <h4>Tendance forte</h4>
+                                <div class="regime-wave trend-wave"></div>
+                                <span class="regime-action bad">Le bot attend</span>
+                            </div>
+                        </div>
+                        <div class="technique-box">
+                            <p class="technique-why"><strong>Comment ?</strong> En utilisant l'indicateur ADX (Average Directional Index).
+                            Si l'ADX > 25 → tendance forte → le bot réduit son activité ou s'arrête.
+                            Si l'ADX < 20 → range → le bot trade normalement.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="roadmap-item reveal" data-delay="200">
+                    <div class="roadmap-icon icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Analyse Multi-Timeframe</h3>
+                            <span class="impact-badge high">Impact élevé</span>
+                        </div>
+                        <p>Actuellement le bot ne regarde que le graphique <strong>M15</strong> (15 minutes).
+                        L'idée : vérifier aussi les timeframes supérieurs avant d'entrer.</p>
+                        <div class="mtf-visual">
+                            <div class="mtf-level">
+                                <span class="mtf-tf">H4</span>
+                                <span class="mtf-role">Direction générale (tendance)</span>
+                                <span class="mtf-status">Nouveau</span>
+                            </div>
+                            <div class="mtf-arrow">↓</div>
+                            <div class="mtf-level">
+                                <span class="mtf-tf">H1</span>
+                                <span class="mtf-role">Confirmation de direction</span>
+                                <span class="mtf-status">Nouveau</span>
+                            </div>
+                            <div class="mtf-arrow">↓</div>
+                            <div class="mtf-level active">
+                                <span class="mtf-tf">M15</span>
+                                <span class="mtf-role">Exécution des trades</span>
+                                <span class="mtf-status current">Actuel</span>
+                            </div>
+                        </div>
+                        <div class="technique-box">
+                            <p class="technique-why"><strong>Avantage :</strong> On ne prend un trade sur M15 que si H1 et H4
+                            confirment la même direction. Cela élimine les faux signaux et améliore le taux de réussite.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="roadmap-item reveal" data-delay="300">
+                    <div class="roadmap-icon icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Multiplicateur de lots dynamique</h3>
+                            <span class="impact-badge medium">Impact moyen</span>
+                        </div>
+                        <p>Actuellement le multiplicateur de lots est fixe (1.2x ou 1.3x). L'idée : l'adapter en fonction du contexte :</p>
+                        <div class="dynamic-mult">
+                            <div class="mult-scenario">
+                                <div class="mult-condition range">Marché calme (Range)</div>
+                                <div class="mult-value">1.3x → 1.5x</div>
+                                <div class="mult-why">Plus agressif car le prix va probablement revenir</div>
+                            </div>
+                            <div class="mult-scenario">
+                                <div class="mult-condition volatile">Volatilité élevée</div>
+                                <div class="mult-value">1.3x → 1.1x</div>
+                                <div class="mult-why">Plus prudent car le risque est plus grand</div>
+                            </div>
+                            <div class="mult-scenario">
+                                <div class="mult-condition drawdown">En drawdown</div>
+                                <div class="mult-value">1.3x → 1.0x</div>
+                                <div class="mult-why">Arrêt de l'augmentation pour limiter l'exposition</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="roadmap-item reveal" data-delay="400">
+                    <div class="roadmap-icon icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Ajout de nouvelles paires</h3>
+                            <span class="impact-badge medium">Impact moyen</span>
+                        </div>
+                        <p>Après validation, étendre le portefeuille avec des paires supplémentaires
+                        ayant des caractéristiques similaires (range-bound, faible corrélation) :</p>
+                        <div class="new-pairs">
+                            <div class="new-pair">
+                                <span class="np-flags">🇪🇺 🇨🇭</span>
+                                <span class="np-name">EUR/CHF</span>
+                                <span class="np-reason">Très stable, range serré</span>
+                            </div>
+                            <div class="new-pair">
+                                <span class="np-flags">🇦🇺 🇨🇦</span>
+                                <span class="np-name">AUD/CAD</span>
+                                <span class="np-reason">Commodities, oscillation naturelle</span>
+                            </div>
+                            <div class="new-pair">
+                                <span class="np-flags">🇬🇧 🇨🇭</span>
+                                <span class="np-name">GBP/CHF</span>
+                                <span class="np-reason">Bonne amplitude, range régulier</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Long Term (6-12 months) -->
+    <section class="section section-dark grain" id="long">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag phase-tag long-tag">Phase 3 — Long terme</span>
+                <h2>6 à 12 mois</h2>
+                <p class="section-desc">Intelligence artificielle et automatisation complète.</p>
+            </div>
+
+            <div class="roadmap-timeline">
+                <!-- Item 1 -->
+                <div class="roadmap-item reveal" data-delay="100">
+                    <div class="roadmap-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="7.5 4.21 12 6.81 16.5 4.21"/>
+                            <polyline points="7.5 19.79 7.5 14.6 3 12"/>
+                            <polyline points="21 12 16.5 14.6 16.5 19.79"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Machine Learning — Filtrage intelligent</h3>
+                            <span class="impact-badge very-high">Impact majeur</span>
+                        </div>
+                        <p>Entraîner un modèle de ML pour <strong>filtrer les mauvais trades</strong> avant qu'ils ne soient pris :</p>
+                        <div class="ml-pipeline">
+                            <div class="ml-step">
+                                <div class="ml-step-icon">📊</div>
+                                <h4>Données</h4>
+                                <p>Historique de tous les trades (gagnants et perdants) avec les conditions de marché</p>
+                            </div>
+                            <div class="ml-step-arrow">→</div>
+                            <div class="ml-step">
+                                <div class="ml-step-icon">🧠</div>
+                                <h4>Modèle</h4>
+                                <p>Algorithme (Random Forest ou XGBoost) qui apprend à distinguer bon trade / mauvais trade</p>
+                            </div>
+                            <div class="ml-step-arrow">→</div>
+                            <div class="ml-step">
+                                <div class="ml-step-icon">🎯</div>
+                                <h4>Filtre</h4>
+                                <p>Le modèle note chaque signal de 0 à 100. En dessous de 60 → on ne trade pas</p>
+                            </div>
+                        </div>
+                        <div class="technique-box">
+                            <p class="technique-why"><strong>Résultat attendu :</strong> Réduire les trades perdants de 20-30%
+                            tout en gardant la majorité des trades gagnants. Le win rate pourrait passer de 80% à 88-90%.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="roadmap-item reveal" data-delay="200">
+                    <div class="roadmap-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Analyse de sentiment</h3>
+                            <span class="impact-badge medium">Impact moyen</span>
+                        </div>
+                        <p>Analyser les flux d'actualités et le sentiment du marché en temps réel pour détecter
+                        les changements de tendance <strong>avant qu'ils n'arrivent</strong> :</p>
+                        <ul class="feature-list">
+                            <li>Scraping de Twitter/X et des fils d'actualité Forex</li>
+                            <li>NLP (Natural Language Processing) pour détecter le sentiment positif/négatif</li>
+                            <li>Si le sentiment change brutalement → réduire l'exposition du bot</li>
+                            <li>Combiné avec le filtre news existant pour une protection multicouche</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="roadmap-item reveal" data-delay="300">
+                    <div class="roadmap-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Dashboard de monitoring en temps réel</h3>
+                            <span class="impact-badge high">Impact élevé</span>
+                        </div>
+                        <p>Une application web pour surveiller le bot depuis n'importe quel appareil :</p>
+                        <div class="dashboard-preview">
+                            <div class="dash-widget">
+                                <div class="dash-widget-header">Équité en temps réel</div>
+                                <div class="dash-widget-value green">3 247 €</div>
+                                <div class="dash-mini-chart"></div>
+                            </div>
+                            <div class="dash-widget">
+                                <div class="dash-widget-header">Positions ouvertes</div>
+                                <div class="dash-widget-value">5</div>
+                                <div class="dash-detail">EURGBP: 3 | AUDNZD: 2</div>
+                            </div>
+                            <div class="dash-widget">
+                                <div class="dash-widget-header">Drawdown actuel</div>
+                                <div class="dash-widget-value orange">-12.3%</div>
+                                <div class="dash-meter"><div class="dash-meter-fill" style="width: 25%"></div></div>
+                            </div>
+                            <div class="dash-widget">
+                                <div class="dash-widget-header">Profit du jour</div>
+                                <div class="dash-widget-value green">+47 €</div>
+                                <div class="dash-detail">8 trades fermés</div>
+                            </div>
+                        </div>
+                        <div class="technique-box">
+                            <p class="technique-why"><strong>Technologies :</strong> Python (FastAPI) + WebSocket pour le temps réel,
+                            React ou Vue.js pour l'interface, hébergé sur le même VPS que le bot.
+                            Accessible depuis le téléphone.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="roadmap-item reveal" data-delay="400">
+                    <div class="roadmap-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="roadmap-header">
+                            <h3>Auto-optimisation des paramètres</h3>
+                            <span class="impact-badge very-high">Impact majeur</span>
+                        </div>
+                        <p>Le bot ajuste <strong>automatiquement</strong> ses propres paramètres chaque semaine/mois
+                        en fonction des conditions récentes du marché :</p>
+                        <div class="auto-opt-flow">
+                            <div class="aof-step">
+                                <span class="aof-num">1</span>
+                                <p>Chaque dimanche, le bot analyse ses performances des 30 derniers jours</p>
+                            </div>
+                            <div class="aof-step">
+                                <span class="aof-num">2</span>
+                                <p>Il teste 500+ combinaisons de paramètres sur les données récentes</p>
+                            </div>
+                            <div class="aof-step">
+                                <span class="aof-num">3</span>
+                                <p>Il sélectionne les meilleurs paramètres via Walk-Forward</p>
+                            </div>
+                            <div class="aof-step">
+                                <span class="aof-num">4</span>
+                                <p>Les nouveaux paramètres sont appliqués automatiquement pour la semaine suivante</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary / Vision -->
+    <section class="section grain" id="vision">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">La Vision</span>
+                <h2>Un projet qui évolue</h2>
+            </div>
+
+            <div class="vision-summary reveal">
+                <div class="vision-phases">
+                    <div class="glass-card vision-phase">
+                        <div class="vp-dot short-dot"></div>
+                        <div class="vp-content">
+                            <h4>Phase 1 : Solidifier</h4>
+                            <p>Walk-Forward, Monte Carlo, <s>VPS</s> ✓, Logging</p>
+                            <span class="vp-time">1-3 mois</span>
+                        </div>
+                    </div>
+                    <div class="vision-connector"></div>
+                    <div class="glass-card vision-phase">
+                        <div class="vp-dot medium-dot"></div>
+                        <div class="vp-content">
+                            <h4>Phase 2 : Rendre intelligent</h4>
+                            <p>Détection de régime, Multi-TF, Lots dynamiques, Nouvelles paires</p>
+                            <span class="vp-time">3-6 mois</span>
+                        </div>
+                    </div>
+                    <div class="vision-connector"></div>
+                    <div class="glass-card vision-phase">
+                        <div class="vp-dot long-dot"></div>
+                        <div class="vp-content">
+                            <h4>Phase 3 : Autonomie totale</h4>
+                            <p>ML, Sentiment, Dashboard, Auto-optimisation</p>
+                            <span class="vp-time">6-12 mois</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vision-quote reveal">
+                <blockquote>
+                    "Le meilleur moment pour planter un arbre, c'était il y a 20 ans.<br>
+                    Le deuxième meilleur moment, c'est maintenant."
+                </blockquote>
+                <p>Le bot v1.0 est l'arbre planté. La roadmap, c'est l'arrosage méthodique.</p>
+            </div>
+
+            <div class="back-link reveal">
+                <a href="index.html" class="hero-cta">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Retour au projet actuel
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer grain">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">◈</span>
+                    <span>DynamicATR Grid</span>
+                </div>
+                <p class="footer-text">Roadmap — Évolutions futures du bot de trading algorithmique</p>
+                <div class="footer-tech">
+                    <span>MetaTrader 5</span>
+                    <span>•</span>
+                    <span>MQL5</span>
+                    <span>•</span>
+                    <span>Machine Learning</span>
+                    <span>•</span>
+                    <span>Python</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/global.js"></script>
+</body>
+</html>
